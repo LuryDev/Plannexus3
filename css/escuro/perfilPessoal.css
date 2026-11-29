@@ -107,11 +107,3 @@ html.tema-escuro .campo input:disabled {
 html.tema-escuro .campo small {
     color: #bdb9ca;
 }
-html.tema-escuro .botoes-teste button {
-    border: 1px solid #3b325d;
-    background: #392d58;
-    color: #aca0e3;
-}
-html.tema-escuro .botoes-teste button:hover {
-    background: #362d58;
-}

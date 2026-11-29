@@ -1,108 +1,109 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+/* ==========================================================
+   css/escuro/perfilPessoal.css  -  versao escura de css/perfilPessoal.css
+   ----------------------------------------------------------
+   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
+   versao escura, com o mesmo tom. So vale com o tema escuro
+   ligado (a classe tema-escuro no <html>).
 
-* { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
+   Fica separado por tela de proposito: num arquivo so, a regra
+   de uma tela vazava para as outras.
 
-body {
-    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
-    padding: 18px 16px 32px;
-    color: #25213a;
-    font-family: 'Poppins', Arial, sans-serif;
-    background:
-        radial-gradient(circle at 15% 8%, rgba(164,145,249,.28), transparent 32%),
-        radial-gradient(circle at 90% 60%, rgba(90,50,211,.10), transparent 34%),
-        #f5f5f9;
+   Para corrigir uma cor pontual, escreva no fim de
+   css/temaEscuro.css - la manda mais que aqui.
+   ========================================================== */
+html.tema-escuro body {
+    color: #dddbe6;
+    background: radial-gradient(circle at 15% 8%, rgba(164,145,249,.28), transparent 32%), radial-gradient(circle at 90% 60%, rgba(90,50,211,.10), transparent 34%), #2d2d58;
 }
-
-.pagina { max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-[hidden] { display: none !important; }
-a { text-decoration: none; }
-
-/* topo */
-.topo { display: flex; align-items: center; gap: 10px; }
-.topo h1 { margin: 0; font-size: 20px; font-weight: 700; color: #34206f; }
-.voltar {
-    width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 1px solid #ece9f5;
-    display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+html.tema-escuro .topo h1 {
+    color: #dedbe6;
 }
-.voltar svg { width: 20px; height: 20px; }
-
-/* cartões */
-.cartao {
-    background: #fff; border: 1px solid #ece9f5; border-radius: 22px; padding: 18px;
-    box-shadow: 0 10px 28px rgba(58,35,130,.08);
+html.tema-escuro .voltar {
+    background: #302940;
+    border: 1px solid #3d325d;
 }
-.cartao h2, .cartao h3 { margin: 0; color: #34206f; }
-
-.identidade {
-    border-radius: 26px; padding: 26px 20px 20px; display: flex; flex-direction: column;
-    align-items: center; text-align: center; box-shadow: 0 16px 42px rgba(58,35,130,.12);
+html.tema-escuro .cartao {
+    background: #302940;
+    border: 1px solid #3d325d;
+    box-shadow: 0 10px 28px rgba(9, 5, 18, 0.136);
 }
-#foto {
-    width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 5px solid #eee9ff;
-    background: linear-gradient(135deg, #a491f9, #4d2fb8); box-shadow: 0 8px 22px rgba(90,50,211,.18);
+html.tema-escuro .cartao h2,
+html.tema-escuro .cartao h3 {
+    color: #dedbe6;
 }
-#nome { margin: 14px 0 2px; font-size: 22px; font-weight: 700; color: #34206f; overflow-wrap: anywhere; }
-#email { margin: 0 0 10px; font-size: 13px; color: #77738a; overflow-wrap: anywhere; }
-.selo { padding: 5px 12px; border-radius: 999px; background: #efeaff; color: #3b2a8f; font-size: 12px; font-weight: 700; }
-
-.botao {
-    width: 100%; min-height: 46px; margin-top: 12px; border: 0; border-radius: 13px;
-    font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; transition: transform .18s, box-shadow .18s;
+html.tema-escuro .identidade {
+    box-shadow: 0 16px 42px rgba(9, 5, 18, 0.204);
 }
-.botao:hover { transform: translateY(-2px); box-shadow: 0 9px 20px rgba(90,50,211,.16); }
-.botao.claro { color: #5A32D3; background: #f0ecff; }
-.botao.forte { color: #fff; background: linear-gradient(135deg, #a491f9, #4d2fb8); box-shadow: 0 7px 16px rgba(90,50,211,.2); min-height: 48px; border-radius: 14px; }
-
-/* uso do plano */
-.uso-topo { display: flex; justify-content: space-between; align-items: center; }
-.uso-topo h3 { font-size: 16px; }
-.uso-topo a { font-size: 13px; font-weight: 600; color: #5A32D3; }
-.uso-linha { display: flex; justify-content: space-between; font-size: 13px; margin-top: 14px; }
-.barra { height: 10px; border-radius: 999px; background: #eee9ff; margin-top: 6px; overflow: hidden; }
-.barra i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #a491f9, #5A32D3); transition: width .3s; }
-.barra.cheia i { background: #d9822b; }
-.nota { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #6b6585; }
-
-/* lista de atalhos */
-.lista { padding: 6px; }
-.linha {
-    display: flex; align-items: center; gap: 12px; padding: 13px 12px; border-radius: 16px;
-    color: #25213a; min-height: 44px;
+html.tema-escuro #foto {
+    border: 5px solid #eee9ff;
+    background: linear-gradient(135deg, #5e3fe8, #3d2984);
+    box-shadow: 0 8px 22px rgba(90,50,211,.18);
 }
-.linha:hover { background: #f7f4ff; }
-.linha .icone {
-    width: 38px; height: 38px; border-radius: 12px; background: #efeaff; flex: none;
-    display: flex; align-items: center; justify-content: center;
+html.tema-escuro #nome {
+    color: #dedbe6;
 }
-.linha .icone svg { width: 20px; height: 20px; }
-.linha span.texto { flex: 1; font-size: 14px; font-weight: 500; }
-.linha .seta { width: 18px; height: 18px; }
-
-/* rodapé */
-.rodape { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.excluir { color: #b3261e; font-size: 13px; font-weight: 600; padding: 10px; }
-.id-conta { margin: 0; font-size: 11px; color: #89839c; }
-
-/* edição */
-.campo { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; text-align: left; width: 100%; }
-.campo label { font-size: 13px; font-weight: 600; color: #34206f; }
-.campo input {
-    height: 48px; border: 1.5px solid #e3def5; border-radius: 13px; padding: 0 14px;
-    font-family: inherit; font-size: 14px; color: #25213a; background: #fbfaff;
+html.tema-escuro #email {
+    color: #c0bdc8;
 }
-.campo input:focus { outline: 3px solid rgba(90,50,211,.25); border-color: #5A32D3; }
-.campo input:disabled { color: #89839c; background: #f3f1f9; border-color: #ece9f5; }
-.campo small { font-size: 12px; color: #6b6585; line-height: 1.4; }
-#mensagemEdicao { margin: 10px 0 0; font-size: 13px; min-height: 18px; text-align: center; }
-
-/* testes das animações (pode apagar junto com a seção no HTML) */
-.testes h3 { font-size: 16px; }
-.botoes-teste { display: grid; gap: 8px; margin-top: 12px; }
-.botoes-teste button {
-    min-height: 44px; padding: 0 14px; border: 1px solid #e3def5; border-radius: 13px;
-    background: #faf8ff; color: #3b2a8f; font-family: inherit; font-size: 13px; font-weight: 600;
-    cursor: pointer; text-align: left;
+html.tema-escuro .selo {
+    background: #372d58;
+    color: #aca0e3;
 }
-.botoes-teste button:hover { background: #f0ecff; }
+html.tema-escuro .botao:hover {
+    box-shadow: 0 9px 20px rgba(9, 5, 18, 0.272);
+}
+html.tema-escuro .botao.claro {
+    color: #ae9ae9;
+    background: #362d58;
+}
+html.tema-escuro .botao.forte {
+    color: #fff;
+    background: linear-gradient(135deg, #5e3fe8, #3d2984);
+    box-shadow: 0 7px 16px rgba(90,50,211,.2);
+}
+html.tema-escuro .uso-topo a {
+    color: #ae9ae9;
+}
+html.tema-escuro .barra {
+    background: #372d58;
+}
+html.tema-escuro .barra i {
+    background: linear-gradient(90deg, #5e3fe8, #462a9a);
+}
+html.tema-escuro .barra.cheia i {
+    background: #9d6226;
+}
+html.tema-escuro .nota {
+    color: #bdb9ca;
+}
+html.tema-escuro .linha {
+    color: #dddbe6;
+}
+html.tema-escuro .linha:hover {
+    background: #392d58;
+}
+html.tema-escuro .linha .icone {
+    background: #372d58;
+}
+html.tema-escuro .excluir {
+    color: #eb8a85;
+}
+html.tema-escuro .id-conta {
+    color: #b8b4c2;
+}
+html.tema-escuro .campo label {
+    color: #dedbe6;
+}
+html.tema-escuro .campo input {
+    border: 1.5px solid #3b325d;
+    color: #dddbe6;
+    background: #362d58;
+}
+html.tema-escuro .campo input:disabled {
+    color: #b8b4c2;
+    background: #382d58;
+    border-color: #3d325d;
+}
+html.tema-escuro .campo small {
+    color: #bdb9ca;
+}

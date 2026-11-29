@@ -1,345 +1,76 @@
-/* ==========================================
-   RESET & VARIÁVEIS
-   (mesmo padrão de css/criarEvento.css)
-   ========================================== */
+/* ==========================================================
+   css/escuro/feedback.css  -  versao escura de css/feedback.css
+   ----------------------------------------------------------
+   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
+   versao escura, com o mesmo tom. So vale com o tema escuro
+   ligado (a classe tema-escuro no <html>).
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+   Fica separado por tela de proposito: num arquivo so, a regra
+   de uma tela vazava para as outras.
+
+   Para corrigir uma cor pontual, escreva no fim de
+   css/temaEscuro.css - la manda mais que aqui.
+   ========================================================== */
+html.tema-escuro {
+    --roxo: #462a9a;
+    --roxo-escuro: #3d2984;
+    --roxo-claro: #5e3fe8;
+    --roxo-hover: #463093;
+    --fundo: #2d2d58;
+    --branco: #302940;
+    --texto: #eaeaea;
+    --cinza: #c5c5c5;
+    --sombra: 0 8px 20px rgba(9, 5, 18, 0.255);
 }
-
-:root {
-    --roxo: #5A32D3;
-    --roxo-escuro: #4D2FB8;
-    --roxo-claro: #A491F9;
-    --roxo-hover: #5939CA;
-
-    --fundo: #F4F4F8;
-    --branco: #FFFFFF;
-    --texto: #1F1F1F;
-    --cinza: #777;
-
-    --radius: 18px;
-    --sombra: 0 8px 20px rgba(77, 47, 184, 0.15);
+html.tema-escuro body {
+    color: var(--texto-txt);
 }
-
-
-/* ==========================================
-   BODY
-   ========================================== */
-
-body {
-    background: var(--fundo);
-    color: var(--texto);
-    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
+html.tema-escuro header h2 {
+    color: var(--roxo-txt);
 }
-
-
-/* ==========================================
-   CONTAINER
-   ========================================== */
-
-.container {
-    width: 100%;
-    max-width: 600px;
-    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
-    margin: auto;
-    padding: 20px;
+html.tema-escuro .voltar {
+    background: #352d58;
+    color: var(--roxo-txt);
 }
-
-
-/* ==========================================
-   HEADER
-   ========================================== */
-
-header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 18px;
+html.tema-escuro .voltar:hover {
+    color: #e7e6ea;
 }
-
-header h2 {
-    color: var(--roxo);
-    font-size: 22px;
-    font-weight: 700;
+html.tema-escuro .intro {
+    color: var(--cinza-txt);
 }
-
-
-/* ==========================================
-   BOTÃO VOLTAR
-   ========================================== */
-
-.voltar {
-    width: 40px;
-    height: 40px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    text-decoration: none;
-
-    background: #EDE9FF;
-    color: var(--roxo);
-
-    border-radius: 12px;
-
-    font-size: 20px;
-
-    transition: all .2s ease;
+html.tema-escuro .campo label {
+    color: var(--texto-txt);
 }
-
-.voltar:hover {
-    background: var(--roxo);
-    color: white;
-    transform: translateX(-2px);
+html.tema-escuro .campo input,
+html.tema-escuro .campo select,
+html.tema-escuro .campo textarea {
+    border: 1px solid #443f50;
+    background: #2d2d58;
+    color: var(--texto-txt);
 }
-
-
-/* ==========================================
-   TEXTO DE INTRODUÇÃO
-   ========================================== */
-
-.intro {
-    color: var(--cinza);
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 20px;
+html.tema-escuro .campo input:focus,
+html.tema-escuro .campo textarea:focus,
+html.tema-escuro .campo select:focus {
+    background: #302940;
+    box-shadow: 0 0 0 3px rgba(9, 5, 18, 0.17);
 }
-
-
-/* ==========================================
-   FORMULÁRIO
-   ========================================== */
-
-form {
-    background: var(--branco);
-
-    padding: 25px;
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--sombra);
+html.tema-escuro button {
+    background: linear-gradient(135deg, #462a9a, #3d2984);
+    color: #e7e6ea;
+    box-shadow: 0 6px 15px rgba(9, 5, 18, 0.34);
 }
-
-
-/* ==========================================
-   CAMPOS
-   ========================================== */
-
-.campo {
-    display: flex;
-    flex-direction: column;
-
-    margin-bottom: 18px;
+html.tema-escuro button:hover {
+    background: linear-gradient(135deg, #4b29b3, #463093);
+    box-shadow: 0 9px 20px rgba(9, 5, 18, 0.425);
 }
-
-.campo label {
-    margin-bottom: 8px;
-
-    font-weight: 600;
-
-    color: var(--texto);
-
-    font-size: 14px;
+html.tema-escuro .rodape {
+    color: var(--cinza-txt);
 }
-
-
-/* ==========================================
-   INPUTS
-   ========================================== */
-
-.campo input,
-.campo select,
-.campo textarea {
-    width: 100%;
-
-    padding: 14px;
-
-    border-radius: 12px;
-
-    border: 1px solid #E0E0E0;
-
-    outline: none;
-
-    font-size: 15px;
-
-    background: #FAFAFC;
-
-    color: var(--texto);
-
-    transition: all .2s ease;
-}
-
-.campo textarea {
-    min-height: 130px;
-    resize: vertical;
-}
-
-.campo input:focus,
-.campo textarea:focus,
-.campo select:focus {
-    border-color: var(--roxo);
-
-    background: #FFFFFF;
-
-    box-shadow:
-        0 0 0 3px rgba(90, 50, 211, .10);
-}
-
-
-/* ==========================================
-   BOTÃO PRINCIPAL
-   ========================================== */
-
-button {
-    width: 100%;
-
-    padding: 16px;
-
-    border: none;
-
-    border-radius: 12px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #5A32D3,
-            #4D2FB8
-        );
-
-    color: #FFFFFF;
-
-    font-size: 17px;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-    margin-top: 10px;
-
-    box-shadow:
-        0 6px 15px rgba(77, 47, 184, .20);
-
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease;
-}
-
-button:hover {
-    background:
-        linear-gradient(
-            135deg,
-            #6B45E0,
-            #5939CA
-        );
-
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 9px 20px rgba(77, 47, 184, .25);
-}
-
-button:active {
-    transform: translateY(0);
-}
-
-button:disabled {
-    opacity: .7;
-    cursor: default;
-    transform: none;
-}
-
-
-/* ==========================================
-   MENSAGEM DE AVISO
-   ========================================== */
-
-#aviso {
-    margin-top: 14px;
-    font-size: 14px;
-    text-align: center;
-    font-weight: 600;
-}
-
-
-/* ==========================================
-   RODAPÉ
-   ========================================== */
-
-.rodape {
-    margin-top: 18px;
-    font-size: 12.5px;
-    line-height: 1.6;
-    color: var(--cinza);
-    text-align: center;
-}
-
-
-/* ==========================================
-   RESPONSIVIDADE
-   ========================================== */
-
 @media (max-width: 768px) {
-
-    body {
-        background: #FFFFFF;
-    }
-
-    .container {
-        width: 100%;
-        min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
-
-        padding: 15px;
-    }
-
-    header {
-        margin-bottom: 15px;
-    }
-
-    header h2 {
-        font-size: 20px;
-    }
-
-    form {
-        padding: 20px;
-
-        box-shadow:
-            0 5px 18px rgba(77, 47, 184, .10);
-    }
-
-    .campo input,
-    .campo select,
-    .campo textarea {
-        font-size: 14px;
-        padding: 13px;
-    }
-
-    button {
-        font-size: 16px;
-    }
+html.tema-escuro body {
+    background: #302940;
 }
-
-
-/* ==========================================
-   CELULARES PEQUENOS
-   ========================================== */
-
-@media (max-width: 380px) {
-
-    .container {
-        padding: 12px;
-    }
-
-    form {
-        padding: 16px;
-        border-radius: 15px;
-    }
-
-    header h2 {
-        font-size: 18px;
-    }
+html.tema-escuro form {
+    box-shadow: 0 5px 18px rgba(9, 5, 18, 0.17);
+}
 }

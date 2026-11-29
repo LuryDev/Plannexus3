@@ -95,12 +95,6 @@ match /feedbacks/{feedbackId} {
       allow delete: if false;
     }
 
-    // Comprovantes de compra da Google Play: só o SERVIDOR lê e grava
-    // (a conta de serviço ignora as regras). Ninguém acessa pelo app.
-    match /compras/{compraId} {
-      allow read, write: if false;
-    }
-
     // Convites para colaborar/visualizar um evento (por e-mail)
     match /convites/{conviteId} {
       allow create: if logado() && idSimples(conviteId) &&

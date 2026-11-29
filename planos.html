@@ -62,9 +62,8 @@
             <span class="periodo" id="ofertaPeriodo"></span>
             <p class="resumo" id="ofertaResumo"></p>
             <ul class="ganhos" id="ofertaGanhos"></ul>
-            <button class="assinar" id="botaoAssinar" type="button" disabled>Carregando...</button>
-            <p class="aviso-breve" id="avisoCompra">A compra é feita pela Google Play, dentro do app.</p>
-            <p class="resultado-compra" id="resultadoCompra" role="status" aria-live="polite" hidden></p>
+            <button class="assinar" type="button" disabled>Em breve</button>
+            <p class="aviso-breve">A compra vai ser pela Google Play, dentro do app.</p>
         </div>
     </section>
 
@@ -89,7 +88,6 @@
     import { getFirestore } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
     import { situacaoEventos, LIMITES } from "./js/planos.js";
     import { CATALOGO } from "./js/planoPopup.js";
-    import { compraDisponivel, comprarPlano, recuperarCompras, LINK_DO_APP } from "./js/compra.js";
 
     const app  = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
@@ -143,13 +141,12 @@
         document.getElementById("ofertaGanhos").innerHTML = GANHOS.map((g) =>
             '<li><span class="tique" aria-hidden="true">&#10003;</span><span>' + g + "</span></li>").join("");
 
-        atualizarBotao();
-
         oferta.setAttribute("aria-labelledby", "aba-" + p.id);
         oferta.classList.remove("trocando");
         void oferta.offsetWidth;                 // reinicia a animação de entrada
         oferta.classList.add("trocando");
     }
+    escolher(atual);
 
     // ---------- comparação (números reais, vindos de js/planos.js) ----------
     const conta = (n) => (Number.isFinite(n) ? String(n) : "Livre");
@@ -167,62 +164,9 @@
             '<span class="valor ' + (livre ? "livre" : "limite") + '">' + g + "</span>" +
             '<span class="valor livre">' + pago + "</span></div>").join("");
 
-    // ---------- compra ----------
-    const botao = document.getElementById("botaoAssinar");
-    const aviso = document.getElementById("avisoCompra");
-    const resultado = document.getElementById("resultadoCompra");
-    const noApp = compraDisponivel();
-    let usuario = null;
-    let comprando = false;
-
-    function atualizarBotao() {
-        if (!botao) return;
-        const p = CATALOGO[atual];
-        if (noApp) {
-            botao.disabled = comprando || !usuario;
-            botao.textContent = comprando ? "Aguarde..." : "Liberar por " + p.preco;
-            aviso.textContent = "O pagamento é feito pela Google Play. Comprar de novo antes de acabar soma o tempo.";
-        } else {
-            botao.disabled = true;
-            botao.textContent = "Compre pelo app";
-            aviso.innerHTML = 'A compra só funciona no app instalado pela <a href="' + LINK_DO_APP + '">Google Play</a>.';
-        }
-    }
-
-    function mostrarResultado(estado, texto) {
-        resultado.hidden = false;
-        resultado.className = "resultado-compra " + (estado === "ok" ? "ok" : estado === "pendente" ? "pendente" : "erro");
-        resultado.textContent = texto;
-    }
-
-    // fala com o servidor com o login da pessoa
-    async function enviarCompra(produto, token) {
-        const resp = await fetch("/api/compra", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + await usuario.getIdToken() },
-            body: JSON.stringify({ produto, token })
-        });
-        let corpo = null;
-        try { corpo = await resp.json(); } catch (e) { /* sem corpo */ }
-        return { status: resp.status, corpo };
-    }
-
-    botao.addEventListener("click", async () => {
-        if (comprando || !usuario || !noApp) return;
-        comprando = true;
-        resultado.hidden = true;
-        atualizarBotao();
-
-        const r = await comprarPlano(CATALOGO[atual].id, { enviar: enviarCompra });
-
-        comprando = false;
-        mostrarResultado(r.estado, r.mensagem);
-        atualizarBotao();
-        if (r.estado === "ok") await carregarSituacao();
-    });
-
     // ---------- situação de quem está logado ----------
-    async function carregarSituacao() {
+    const usuario = await exigirLogin(auth, onAuthStateChanged);
+    if (usuario) {
         const selo = document.getElementById("seloPlano");
         try {
             const s = await situacaoEventos(db, usuario.uid);
@@ -233,9 +177,9 @@
             document.getElementById("textoEventos").textContent =
                 semLimite ? s.ativos : s.ativos + " de " + s.limite;
 
-            const barra = document.getElementById("barraEventos");
-            barra.hidden = semLimite;
             if (!semLimite) {
+                const barra = document.getElementById("barraEventos");
+                barra.hidden = false;
                 barra.classList.toggle("cheia", s.noLimite);
                 barra.firstElementChild.style.width =
                     Math.min(100, Math.round((s.ativos / s.limite) * 100)) + "%";
@@ -250,23 +194,6 @@
             document.getElementById("textoEventos").textContent = "—";
             document.getElementById("notaPlano").textContent =
                 "Não foi possível carregar seu plano agora. Tente de novo daqui a pouco.";
-        }
-    }
-
-    escolher(atual);   // só aqui, depois de tudo acima estar definido
-
-    usuario = await exigirLogin(auth, onAuthStateChanged);
-    if (usuario) {
-        atualizarBotao();
-        await carregarSituacao();
-
-        // pagamento que a Google já cobrou mas o servidor ainda não registrou
-        if (noApp) {
-            const liberadas = await recuperarCompras({ enviar: enviarCompra });
-            if (liberadas > 0) {
-                mostrarResultado("ok", "Encontramos uma compra sua que estava pendente e liberamos o plano.");
-                await carregarSituacao();
-            }
         }
     }
 </script>
