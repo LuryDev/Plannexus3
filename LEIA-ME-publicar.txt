@@ -1,0 +1,16 @@
+COMO PUBLICAR SEM TROCAR OS ARQUIVOS DE LUGAR
+=============================================
+Este zip tem a pasta css/ e, dentro dela, a subpasta css/escuro/.
+Os dois lados têm arquivos com o MESMO nome (ex.: css/autenticacao.css e
+css/escuro/autenticacao.css). Eles são diferentes e cada um precisa ficar no
+seu lugar. Se um sobrescrever o outro, o site fica sem estilo.
+
+Ao publicar:
+  1. Extraia o zip numa pasta nova e vazia.
+  2. No repositório, apague a pasta css/ antiga e suba a css/ nova inteira,
+     mantendo css/escuro/ como subpasta. Não arraste arquivos soltos nem
+     copie o conteúdo de escuro/ para dentro de css/.
+  3. Depois do deploy, confira abrindo no navegador:
+       /css/autenticacao.css         -> começa com "css/autenticacao.css - login e cadastro"
+       /css/escuro/autenticacao.css  -> começa com "css/escuro/autenticacao.css - versao escura"
+  4. Publique primeiro o site; as regras do Firestore (firestore.rules.txt) depois.
