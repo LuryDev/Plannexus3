@@ -23,8 +23,9 @@ export const LIMITES = {
 
 const PLANOS_PAGOS = ["passe", "temporada", "anual"];
 
-function paraMillis(valor) {
+export function paraMillis(valor) {
     if (!valor) return 0;
+    if (valor instanceof Date) return valor.getTime();
     if (typeof valor.toMillis === "function") return valor.toMillis();
     if (typeof valor.seconds === "number") return valor.seconds * 1000;
     const t = Date.parse(valor);

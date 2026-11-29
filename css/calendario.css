@@ -1,163 +1,955 @@
-/* ==========================================================
-   css/escuro/calendario.css  -  versao escura de css/calendario.css
-   ----------------------------------------------------------
-   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
-   versao escura, com o mesmo tom. So vale com o tema escuro
-   ligado (a classe tema-escuro no <html>).
+/* ==========================================
+   RESET & VARIÁVEIS
+========================================== */
 
-   Fica separado por tela de proposito: num arquivo so, a regra
-   de uma tela vazava para as outras.
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
 
-   Para corrigir uma cor pontual, escreva no fim de
-   css/temaEscuro.css - la manda mais que aqui.
-   ========================================================== */
-html.tema-escuro {
-    --bg-app: #2d2d58;
-    --purple-light: #5e3fe8;
-    --purple: #462a9a;
-    --purple-dark: #3d2984;
-    --card-bg: linear-gradient(135deg, #5e3fe8 0%, #3d2984 100%);
-    --card-hover: linear-gradient(135deg, #6849ee 0%, #463093 100%);
-    --text-dark: #eaeaea;
-    --text-gray: #c5c5c5;
-    --text-light: #b7b7b7;
-    --white: #302940;
-    --shadow: 0 8px 20px rgba(9, 5, 18, 0.255);
+:root {
+    --bg-app: #f4f4f8;
+
+    --purple-light: #a491f9;
+    --purple: #5A32D3;
+    --purple-dark: #4d2fb8;
+
+    --card-bg: linear-gradient(
+        135deg,
+        #a491f9 0%,
+        #4d2fb8 100%
+    );
+
+    --card-hover: linear-gradient(
+        135deg,
+        #b3a2fc 0%,
+        #5939ca 100%
+    );
+
+    --text-dark: #1f1f1f;
+    --text-gray: #777;
+    --text-light: #999;
+
+    --white: #ffffff;
+
+    --border-radius: 18px;
+
+    --shadow:
+        0 8px 20px rgba(77, 47, 184, 0.15);
 }
-html.tema-escuro body {
-    color: var(--text-dark-txt);
+
+
+/* ==========================================
+   BODY
+========================================== */
+
+body {
+    background: var(--bg-app);
+    color: var(--text-dark);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
 }
-html.tema-escuro .app {
-    background: #302940;
-    box-shadow: 0 0 30px rgba(9, 5, 18, 0.085);
+
+
+/* ==========================================
+   APP
+========================================== */
+
+.app {
+    width: 100%;
+    max-width: 430px;
+    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
+
+    background: #ffffff;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.05);
 }
-html.tema-escuro .voltar {
-    background: #2d2d58;
-    color: var(--purple-dark-txt);
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    width: 100%;
+    min-height: 60px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 15px;
 }
-html.tema-escuro .voltar:hover {
-    background: #332d58;
+
+
+/* BOTÃO VOLTAR */
+
+.voltar {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #eeeeff;
+
+    color: var(--purple-dark);
+
+    font-size: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
 }
-html.tema-escuro header h1 {
-    color: var(--text-dark-txt);
+
+.voltar:hover {
+    transform: translateX(-3px);
+    background: #e4e0ff;
 }
-html.tema-escuro .titulo h2 {
-    color: var(--text-dark-txt);
+
+.voltar:active {
+    transform: scale(0.95);
 }
-html.tema-escuro .card-compromisso {
-    color: var(--#e7e6ea);
-    box-shadow: 0 20px 24px rgba(9, 5, 18, 0.6);
+
+
+/* NOME DO EVENTO */
+
+header h1 {
+    flex: 1;
+
+    min-width: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: var(--text-dark);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-html.tema-escuro .card-compromisso:hover {
-    box-shadow: 0 20px 24px rgba(9, 5, 18, 0.6);
+
+
+/* ==========================================
+   CONTEÚDO
+========================================== */
+
+.calendario-container {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
 }
-html.tema-escuro .data-hora span {
-    color: #e7e6ea;
+
+
+/* ==========================================
+   TÍTULO
+========================================== */
+
+.titulo h2 {
+    font-size: 22px;
+    font-weight: 700;
+
+    color: var(--text-dark);
+
+    margin-bottom: 2px;
 }
-html.tema-escuro .detalhes h3 {
-    color: #e7e6ea;
+
+
+/* ==========================================
+   LISTA DE COMPROMISSOS
+========================================== */
+
+.lista-compromissos {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
 }
-html.tema-escuro .detalhes p {
-    color: rgba(231, 230, 234, 0.85);
+
+
+/* ==========================================
+   CARD DO COMPROMISSO
+========================================== */
+
+.card-compromisso {
+    width: 100%;
+
+    min-height: 105px;
+
+    padding: 18px;
+
+    border-radius: var(--border-radius);
+
+    background: var(--card-bg);
+
+    color: var(--white);
+
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 20px 24px rgba(77, 47, 184, 0.538);   
+    gap: 12px;
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.3s ease;
 }
-html.tema-escuro .aviso {
-    background: #302940;
-    color: var(--text-#c2c2c2);
-    box-shadow: 0 4px 12px rgba(9, 5, 18, 0.085);
+
+
+/* brilho decorativo */
+
+.card-compromisso::after {
+    content: "";
+
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    right: -35px;
+    bottom: -50px;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border-radius: 50%;
+
+    pointer-events: none;
 }
+
+
+/* HOVER */
+
+.card-compromisso:hover {
+    transform: translateY(-2px);
+
+    background: var(--card-hover);
+
+    box-shadow:
+        0 20px 24px rgba(77, 47, 184, 0.538);
+}
+
+
+/* ==========================================
+   DATA E HORA
+========================================== */
+
+.data-hora {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+/* DATA / HORA */
+
+.data-hora span {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    padding: 6px 9px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #ffffff;
+}
+
+
+/* ÍCONES */
+
+.data-hora i {
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   DETALHES
+========================================== */
+
+.detalhes {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* TÍTULO DO COMPROMISSO */
+
+.detalhes h3 {
+    font-size: 17px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    color: #ffffff;
+
+    margin-bottom: 5px;
+
+    word-break: break-word;
+}
+
+
+/* DESCRIÇÃO */
+
+.detalhes p {
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    word-break: break-word;
+}
+
+
+/* ==========================================
+   MENSAGENS DE CARREGAMENTO / ERRO
+========================================== */
+
+.aviso {
+    width: 100%;
+
+    padding: 25px 15px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    color: var(--text-gray);
+
+    font-size: 13px;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE — CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .app {
+        padding: 15px;
+    }
+
+    header {
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .titulo h2 {
+        font-size: 20px;
+    }
+
+    .card-compromisso {
+        padding: 15px;
+    }
+
+    .detalhes h3 {
+        font-size: 16px;
+    }
+
+    .data-hora span {
+        font-size: 10px;
+    }
+}
+
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (min-width: 431px) and (max-width: 768px) {
+
+    .app {
+        max-width: 600px;
+
+        padding: 25px;
+    }
+
+    .card-compromisso {
+        min-height: 110px;
+
+        padding: 20px;
+    }
+}
+
+
+/* ==========================================
+   DESKTOP
+========================================== */
+
 @media (min-width: 769px) {
-html.tema-escuro body {
-    background: #2d3658;
+
+    body {
+        background: #f2f3f7;
+    }
+
+    .app {
+        max-width: 900px;
+
+        min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
+
+        padding: 30px 40px;
+
+        box-shadow:
+            0 0 40px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .titulo h2 {
+        font-size: 26px;
+    }
+
+    .lista-compromissos {
+        display: grid;
+
+        grid-template-columns:
+            repeat(auto-fit, minmax(280px, 1fr));
+
+        gap: 18px;
+    }
+
+    .card-compromisso {
+        min-height: 125px;
+
+        padding: 20px;
+    }
 }
-html.tema-escuro .app {
-    box-shadow: 0 0 40px rgba(9, 5, 18, 0.102);
+
+
+/* ==========================================
+   TÍTULO + BOTÃO NOVO
+========================================== */
+
+.titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
-}
-html.tema-escuro .novo {
-    background: linear-gradient(135deg, #4d2fab 0%, #3d2984 100%);
+
+.novo {
+    border: none;
+    background: linear-gradient(135deg, #6d4bd8 0%, #4d2fb8 100%);
     color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
     box-shadow: 0 4px 10px rgba(77, 47, 184, 0.20);
+    transition: 0.2s ease;
 }
-html.tema-escuro .mes {
-    color: var(--purple-dark-txt);
+
+.novo:hover {
+    transform: translateY(-2px);
 }
-html.tema-escuro .data-hora .hoje {
-    background: #302940;
-    color: var(--purple-dark-txt);
+
+.novo:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
-html.tema-escuro .card-compromisso .excluir {
-    color: #e7e6ea;
+
+.novo i {
+    margin-right: 4px;
 }
-html.tema-escuro .aviso.erro {
-    color: #e08f8f;
+
+
+/* ==========================================
+   SEPARADOR DE MÊS
+========================================== */
+
+.mes {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--purple-dark);
+    margin-top: 6px;
 }
-html.tema-escuro .modal-caixa {
-    background: #302940;
+
+
+/* ==========================================
+   EXTRAS DO CARD
+========================================== */
+
+.card-compromisso.passado {
+    opacity: 0.6;
 }
-html.tema-escuro .modal-topo h2 {
-    color: #ad9ee6;
+
+.data-hora .hoje {
+    background: #ffffff;
+    color: var(--purple-dark);
 }
-html.tema-escuro .fechar {
-    background: #372d58;
-    color: #ae9ae9;
+
+.card-compromisso .excluir {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
 }
-html.tema-escuro .modal-caixa label {
-    color: #bebac9;
+
+.card-compromisso .excluir:hover {
+    background: rgba(255, 255, 255, 0.35);
 }
-html.tema-escuro .modal-caixa input,
-html.tema-escuro .modal-caixa textarea,
-html.tema-escuro .modal-caixa select {
-    border: 1px solid #3c325d;
-    background: #342d58;
-    color: #e9e9e9;
+
+.data-hora {
+    padding-right: 36px;
 }
-html.tema-escuro .salvar {
+
+.aviso {
+    grid-column: 1 / -1;
+    line-height: 1.5;
+}
+
+.aviso.erro {
+    color: #c03535;
+}
+
+
+/* ===========================
+        JANELA (MODAL)
+=========================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 50, 0.45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-caixa {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 22px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    animation: subir 0.25s ease;
+}
+
+@keyframes subir {
+    from { transform: translateY(40px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.modal-topo h2 {
+    font-size: 18px;
+    color: #4d2fb8;
+}
+
+.fechar {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: #eee9ff;
+    color: #5A32D3;
+    cursor: pointer;
+}
+
+.modal-caixa label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b6480;
+    margin-top: 6px;
+}
+
+.modal-caixa input,
+.modal-caixa textarea,
+.modal-caixa select {
+    width: 100%;
+    border: 1px solid #ddd5f7;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    background: #faf9ff;
+    color: #222;
+    outline: none;
+    resize: vertical;
+}
+
+.modal-caixa input:focus,
+.modal-caixa textarea:focus,
+.modal-caixa select:focus {
+    border-color: #5A32D3;
+}
+
+.duplo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+.duplo > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.salvar {
+    margin-top: 14px;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
     color: white;
-    background: linear-gradient(135deg, #4d2fab 0%, #3d2984 100%);
+    background: linear-gradient(135deg, #6d4bd8 0%, #4d2fb8 100%);
+    cursor: pointer;
 }
-html.tema-escuro .mensagem {
-    color: #e08f8f;
+
+.salvar:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
-html.tema-escuro .contagem {
-    color: #e7e6ea;
+
+.mensagem {
+    font-size: 13px;
+    color: #c03535;
+    text-align: center;
+    min-height: 16px;
 }
-html.tema-escuro .cal {
-    background: #302940;
-    border: 1px solid #3b325d;
-    box-shadow: 0 4px 14px rgba(9, 5, 18, 0.119);
+
+@media (min-width: 600px) {
+    .modal {
+        align-items: center;
+    }
+
+    .modal-caixa {
+        border-radius: 20px;
+    }
 }
-html.tema-escuro .cal-nav {
-    background: #2d2d58;
-    color: var(--purple-dark-txt);
+
+
+/* ==========================================
+   CONTAGEM REGRESSIVA
+========================================== */
+
+.contagem {
+    border-radius: var(--border-radius);
+    background: var(--card-bg);
+    color: #fff;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
 }
-html.tema-escuro .cal-mes {
-    color: var(--text-dark-txt);
+
+.contagem[hidden] { display: none; }
+
+.contagem::after {
+    content: "";
+    position: absolute;
+    width: 120px; height: 120px;
+    right: -40px; bottom: -55px;
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+    pointer-events: none;
 }
-html.tema-escuro .cal-semana span {
-    color: var(--text-light-txt);
+
+.contagem-rotulo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    opacity: .85;
 }
-html.tema-escuro .cal-dia {
-    color: var(--text-dark-txt);
+
+.contagem-titulo {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 4px 0 12px;
+    word-break: break-word;
 }
-html.tema-escuro .cal-dia:hover {
-    background: #362d58;
+
+.contagem-tempo {
+    display: flex;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
 }
-html.tema-escuro .cal-dia.hoje {
-    color: var(--purple-dark-txt);
+
+.contagem-tempo .un {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 78px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 9px 4px 7px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
-html.tema-escuro .cal-dia.selecionado {
-    color: #e7e6ea;
+
+.contagem-tempo .un strong {
+    font-size: 22px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
-html.tema-escuro .cal-dia.selecionado .ponto {
-    background: #302940;
+
+.contagem-tempo .un span {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: .9;
 }
-html.tema-escuro .cal-legenda {
-    color: var(--text-#c2c2c2);
+
+.contagem-hoje {
+    font-size: 22px;
+    font-weight: 700;
 }
-html.tema-escuro .filtro-dia {
-    background: #362d58;
-    color: var(--purple-dark-txt);
+
+.contagem-quando {
+    margin-top: 10px;
+    font-size: 12px;
+    opacity: .9;
+    position: relative;
+    z-index: 1;
 }
-html.tema-escuro .filtro-dia button {
-    color: var(--purple-txt);
+
+
+/* ==========================================
+   CALENDÁRIO (GRADE DO MÊS)
+========================================== */
+
+.cal {
+    background: #fff;
+    border: 1px solid #ece8fb;
+    border-radius: var(--border-radius);
+    padding: 14px 12px 12px;
+    box-shadow: 0 4px 14px rgba(77, 47, 184, 0.07);
 }
+
+.cal-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.cal-nav {
+    width: 36px; height: 36px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 10px;
+    background: #eeeeff;
+    color: var(--purple-dark);
+    cursor: pointer;
+}
+
+.cal-nav:active { transform: scale(.94); }
+
+.cal-mes {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 6px;
+}
+
+.cal-semana,
+.cal-grade {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+}
+
+.cal-semana span {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    padding: 4px 0;
+}
+
+.cal-dia {
+    aspect-ratio: 1 / 1;
+    max-height: 52px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+.cal-dia:hover { background: #f4f1ff; }
+
+.cal-dia .num { line-height: 1; }
+
+.cal-dia.hoje {
+    border-color: var(--purple);
+    font-weight: 700;
+    color: var(--purple-dark);
+}
+
+.cal-dia.selecionado {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+}
+
+.ponto {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--purple);
+}
+
+.cal-dia.selecionado .ponto { background: #fff; }
+
+.cal-legenda {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-gray);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filtro-dia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f4f1ff;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--purple-dark);
+}
+
+.filtro-dia[hidden] { display: none; }
+
+.filtro-dia button {
+    border: none;
+    background: none;
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+@media (max-width: 360px) {
+    .contagem-tempo { gap: 5px; }
+    .contagem-tempo .un strong { font-size: 19px; }
+}
+
+@media (min-width: 769px) {
+    .calendario-container {
+        display: grid;
+        grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+        column-gap: 28px;
+        align-items: start;
+    }
+    .titulo { grid-column: 1 / -1; }
+    .contagem, .cal, .filtro-dia { grid-column: 1; }
+    .lista-compromissos { grid-column: 2; grid-row: 2 / span 3; }
+}
+
+.cal[hidden] { display: none; }

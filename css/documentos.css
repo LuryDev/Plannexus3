@@ -1,54 +1,39 @@
-/* ==========================================================
-   css/escuro/documentos.css  -  versao escura de css/documentos.css
-   ----------------------------------------------------------
-   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
-   versao escura, com o mesmo tom. So vale com o tema escuro
-   ligado (a classe tema-escuro no <html>).
+.lista-docs { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.lista-docs li {
+    background: #fff;
+    border: 1px solid #ece9f5;
+    border-radius: 12px;
+    padding: 12px 14px;
 
-   Fica separado por tela de proposito: num arquivo so, a regra
-   de uma tela vazava para as outras.
+    box-shadow:
+        0 4px 10px rgba(76, 48, 145, .20),
+        0 2px 5px rgba(90, 50, 211, .12);
 
-   Para corrigir uma cor pontual, escreva no fim de
-   css/temaEscuro.css - la manda mais que aqui.
-   ========================================================== */
-html.tema-escuro .lista-docs li {
-    background: #302940;
-    border: 1px solid #3d325d;
-    box-shadow: 0 4px 10px rgba(9, 5, 18, 0.34), 0 2px 5px rgba(9, 5, 18, 0.204);
-    color: #dddbe6;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #2b2250;
+
+    transition: box-shadow .2s ease, transform .2s ease;
 }
-html.tema-escuro .lista-docs li:hover {
-    box-shadow: 0 7px 15px rgba(9, 5, 18, 0.425), 0 3px 7px rgba(9, 5, 18, 0.272);
+
+.lista-docs li:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 7px 15px rgba(76, 48, 145, .25),
+        0 3px 7px rgba(90, 50, 211, .16);
 }
-html.tema-escuro .doc-icone.pdf {
-    background: #582d2d;
-    color: #e08f8f;
-}
-html.tema-escuro .doc-icone.xls {
-    background: #2d583d;
-    color: #8ae5b0;
-}
-html.tema-escuro .doc-icone.doc {
-    background: #2d3d58;
-    color: #89aae6;
-}
-html.tema-escuro .doc-info small {
-    color: #bcb7cd;
-}
-html.tema-escuro .doc-visivel {
-    color: #ad9ee6;
-}
-html.tema-escuro .doc-acoes button {
-    background: #382d58;
-    color: #ad9ee6;
-}
-html.tema-escuro .doc-acoes .remover {
-    color: #bcb7cd;
-}
-html.tema-escuro .doc-acoes .remover:hover {
-    color: #e08f8f;
-    background: #582d2d;
-}
-html.tema-escuro .msg-doc {
-    color: #bebac9;
-}
+.doc-icone { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.doc-icone.pdf { background: #fdeaea; color: #c03535; }
+.doc-icone.xls { background: #e6f6ec; color: #1f8a4c; }
+.doc-icone.doc { background: #e8f0fe; color: #2a62c9; }
+.doc-info { flex: 1; min-width: 0; font-size: 14px; }
+.doc-info b { display: block; overflow-wrap: anywhere; font-weight: 600; }
+.doc-info small { color: #8b82a8; font-size: 12px; }
+.doc-visivel { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: #4d2fb8; cursor: pointer; }
+.doc-visivel input { accent-color: #5A32D3; }
+.doc-acoes { display: flex; gap: 6px; flex-shrink: 0; }
+.doc-acoes button { border: none; background: #f6f3ff; color: #4d2fb8; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; }
+.doc-acoes .remover { color: #8b82a8; }
+.doc-acoes .remover:hover { color: #c03535; background: #fdeaea; }
+.msg-doc { margin-top: 8px; font-size: 13px; color: #6b6480; min-height: 16px; }

@@ -1,389 +1,851 @@
-/* ==========================================================
-   css/escuro/presentes.css  -  versao escura de css/presentes.css
-   ----------------------------------------------------------
-   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
-   versao escura, com o mesmo tom. So vale com o tema escuro
-   ligado (a classe tema-escuro no <html>).
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
 
-   Fica separado por tela de proposito: num arquivo so, a regra
-   de uma tela vazava para as outras.
+body {
+    background: #f4f4f8;
+    color: #222;
+}
 
-   Para corrigir uma cor pontual, escreva no fim de
-   css/temaEscuro.css - la manda mais que aqui.
-   ========================================================== */
-html.tema-escuro body {
-    background: #2d2d58;
-    color: #e9e9e9;
+.app {
+    width: 100%;
+    max-width: 430px;
+    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
+    margin: auto;
+    background: #f4f4f8;
 }
-html.tema-escuro .app {
-    background: #2d2d58;
+
+
+/* ===========================
+        HEADER
+=========================== */
+
+header {
+    height: 70px;
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #eee;
+    gap: 15px;
 }
-html.tema-escuro header {
-    background: #302940;
-    border-bottom: 1px solid #443f50;
+
+header h1 {
+    font-size: 21px;
+    color: #4d2fb8;
+    font-weight: 700;
 }
-html.tema-escuro header h1 {
-    color: #ad9ee6;
+
+.voltar {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    background: #eee9ff;
+    color: #5A32D3;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
 }
-html.tema-escuro .voltar {
-    background: #372d58;
-    color: #ae9ae9;
+
+.voltar:hover {
+    background: #ddd5f7;
+    transform: translateX(-2px);
 }
-html.tema-escuro .voltar:hover {
-    background: #403465;
+
+
+/* ===========================
+        CONTEÚDO
+=========================== */
+
+main {
+    padding: 20px;
 }
-html.tema-escuro .evento span {
-    color: #bcb7cd;
+
+
+/* ===========================
+        EVENTO
+=========================== */
+
+.evento {
+    margin-bottom: 25px;
 }
-html.tema-escuro .evento h2 {
-    color: #ad9ee6;
+
+.evento span {
+    font-size: 12px;
+    color: #8b82a8;
 }
-html.tema-escuro .titulo h2 {
-    color: #e9e9e9;
+
+.evento h2 {
+    margin-top: 4px;
+    font-size: 20px;
+    color: #4d2fb8;
+    font-weight: 700;
 }
-html.tema-escuro .novo-presente {
-    background: linear-gradient(135deg, #4d2fab 0%, #3d2984 100%);
+
+
+/* ===========================
+        TÍTULO
+=========================== */
+
+.titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.titulo h2 {
+    font-size: 18px;
+    color: #222;
+    font-weight: 700;
+}
+
+.novo-presente {
+    border: none;
+    background: linear-gradient(
+        135deg,
+        #6d4bd8 0%,
+        #4d2fb8 100%
+    );
     color: white;
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    cursor: pointer;
     box-shadow: 0 4px 10px rgba(77, 47, 184, 0.20);
+    transition: 0.2s ease;
 }
-html.tema-escuro .novo-presente:hover {
+
+.novo-presente:hover {
+    transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(77, 47, 184, 0.25);
 }
-html.tema-escuro .presente {
-    background: #302940;
-    box-shadow: 0 4px 12px rgba(9, 5, 18, 0.136), 0 1px 3px rgba(9, 5, 18, 0.068);
+
+.novo-presente i {
+    margin-right: 4px;
 }
-html.tema-escuro .presente:hover {
-    box-shadow: 0 7px 16px rgba(9, 5, 18, 0.204), 0 2px 5px rgba(9, 5, 18, 0.085);
+
+
+/* ===========================
+        LISTA
+=========================== */
+
+.lista-presentes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
-html.tema-escuro .check {
+
+
+/* ===========================
+        TAREFA
+=========================== */
+
+.presente {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    box-shadow:
+        0 4px 12px rgba(77, 47, 184, 0.08),
+        0 1px 3px rgba(0, 0, 0, 0.04);
+
+    border: 1px solid rgba(77, 47, 184, 0.05);
+    transition: 0.2s ease;
+}
+
+.presente:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 16px rgba(77, 47, 184, 0.12),
+        0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ===========================
+        CHECK
+=========================== */
+
+.check {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
     border: 2px solid #b8afd2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: white;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    background: transparent;
+    margin-top: 1px;
 }
-html.tema-escuro .check:hover {
+
+.check:hover {
     border-color: #5A32D3;
 }
-html.tema-escuro .concluida .check {
-    background: #462a9a;
+
+.concluida .check {
+    background: #5A32D3;
     border-color: #5A32D3;
 }
-html.tema-escuro .informacoes h3 {
-    color: #dfdbe6;
+
+
+/* ===========================
+        INFORMAÇÕES
+=========================== */
+
+.informacoes {
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
 }
-html.tema-escuro .informacoes p {
-    color: #c5c5c5;
+
+.informacoes h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+    color: #292335;
+    font-weight: 600;
 }
-html.tema-escuro .informacoes small {
-    color: #b7b7b7;
+
+.informacoes p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 8px;
 }
-html.tema-escuro .informacoes small i {
-    color: #ae9ae9;
+
+.informacoes small {
+    font-size: 11px;
+    color: #999;
 }
-html.tema-escuro .concluida .informacoes h3 {
-    color: #b7b7b7;
+
+.informacoes small i {
+    margin-right: 4px;
+    color: #5A32D3;
 }
-html.tema-escuro .concluida .informacoes p {
-    color: #b0b0b0;
+
+
+/* ===========================
+        TAREFA CONCLUÍDA
+=========================== */
+
+.concluida .informacoes h3 {
+    color: #999;
+    text-decoration: line-through;
 }
-html.tema-escuro .progresso {
-    background: #302940;
-    box-shadow: 0 4px 12px rgba(9, 5, 18, 0.136);
+
+.concluida .informacoes p {
+    color: #aaa;
 }
-html.tema-escuro .progresso-texto {
-    color: #bebac9;
+
+
+
+/* ===========================
+        PROGRESSO
+=========================== */
+
+.progresso {
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(77, 47, 184, 0.08);
 }
-html.tema-escuro .progresso-texto strong {
-    color: #ad9ee6;
+
+.progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #6b6480;
+    margin-bottom: 8px;
 }
-html.tema-escuro .barra {
-    background: #372d58;
+
+.progresso-texto strong {
+    color: #4d2fb8;
 }
-html.tema-escuro .barra-preenchida {
-    background: linear-gradient(90deg, #5e3fe8, #3d2984);
+
+.barra {
+    height: 8px;
+    background: #eee9ff;
+    border-radius: 99px;
+    overflow: hidden;
 }
-html.tema-escuro .filtro {
-    border: 1px solid #3c325d;
-    background: #302940;
-    color: #bebac9;
+
+.barra-preenchida {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #a491f9, #4d2fb8);
+    border-radius: 99px;
+    transition: width 0.4s ease;
 }
-html.tema-escuro .filtro.ativo {
-    background: #462a9a;
+
+
+/* ===========================
+        FILTROS
+=========================== */
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.filtro {
+    border: 1px solid #ddd5f7;
+    background: white;
+    color: #6b6480;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.filtro.ativo {
+    background: #5A32D3;
     border-color: #5A32D3;
     color: white;
 }
-html.tema-escuro .excluir:hover {
-    color: #ea8585;
+
+
+/* ===========================
+        LADO DIREITO DO CARD
+=========================== */
+
+.lado-direito {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
 }
-html.tema-escuro .aviso {
-    background: #302940;
-    color: #c5c5c5;
-    box-shadow: 0 4px 12px rgba(9, 5, 18, 0.085);
+
+.excluir {
+    border: none;
+    background: none;
+    color: #b8afd2;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px;
+    transition: 0.2s ease;
 }
-html.tema-escuro .aviso.erro {
-    color: #e08f8f;
+
+.excluir:hover {
+    color: #e04848;
 }
-html.tema-escuro .modal-caixa {
-    background: #302940;
+
+.novo-presente:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
-html.tema-escuro .modal-topo h2 {
-    color: #ad9ee6;
+
+
+/* ===========================
+        AVISOS (vazio / erro)
+=========================== */
+
+.aviso {
+    background: white;
+    border-radius: 14px;
+    padding: 25px 15px;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
-html.tema-escuro .fechar {
-    background: #372d58;
-    color: #ae9ae9;
+
+.aviso.erro {
+    color: #c03535;
 }
-html.tema-escuro .modal-caixa label {
-    color: #bebac9;
+
+
+/* ===========================
+        JANELA (MODAL)
+=========================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 50, 0.45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
 }
-html.tema-escuro .modal-caixa input,
-html.tema-escuro .modal-caixa textarea,
-html.tema-escuro .modal-caixa select {
-    border: 1px solid #3c325d;
-    background: #342d58;
-    color: #e9e9e9;
+
+.modal[hidden] {
+    display: none;
 }
-html.tema-escuro .salvar {
+
+.modal-caixa {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 22px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    animation: subir 0.25s ease;
+}
+
+@keyframes subir {
+    from { transform: translateY(40px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.modal-topo h2 {
+    font-size: 18px;
+    color: #4d2fb8;
+}
+
+.fechar {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: #eee9ff;
+    color: #5A32D3;
+    cursor: pointer;
+}
+
+.modal-caixa label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b6480;
+    margin-top: 6px;
+}
+
+.modal-caixa input,
+.modal-caixa textarea,
+.modal-caixa select {
+    width: 100%;
+    border: 1px solid #ddd5f7;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    background: #faf9ff;
+    color: #222;
+    outline: none;
+    resize: vertical;
+}
+
+.modal-caixa input:focus,
+.modal-caixa textarea:focus,
+.modal-caixa select:focus {
+    border-color: #5A32D3;
+}
+
+.duplo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+.duplo > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.salvar {
+    margin-top: 14px;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
     color: white;
-    background: linear-gradient(135deg, #4d2fab 0%, #3d2984 100%);
+    background: linear-gradient(135deg, #6d4bd8 0%, #4d2fb8 100%);
+    cursor: pointer;
 }
-html.tema-escuro .mensagem {
-    color: #e08f8f;
+
+.salvar:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
-html.tema-escuro .valor-presente {
-    background: #372d58;
-    color: #ad9ee6;
+
+.mensagem {
+    font-size: 13px;
+    color: #c03535;
+    text-align: center;
+    min-height: 16px;
 }
-html.tema-escuro .link-presente {
-    color: #ae9ae9;
+
+@media (min-width: 600px) {
+    .modal {
+        align-items: center;
+    }
+
+    .modal-caixa {
+        border-radius: 20px;
+    }
 }
-html.tema-escuro .botao-compartilhar {
-    color: #ae9ae9;
-    background: #302940;
+
+
+/* ===========================
+   DADOS DO PRESENTE
+=========================== */
+
+.valor-presente {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #EEE9FF;
+    color: #4D2FB8;
+    font-size: 11px;
+    font-weight: bold;
 }
-html.tema-escuro .icone-presente {
-    color: #ae9ae9;
-    background: #372d58;
+
+.link-presente {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    color: #5A32D3;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
 }
-html.tema-escuro .painel-link {
-    background: #302940;
-    box-shadow: 0 4px 12px rgba(9, 5, 18, 0.085);
+
+.link-presente:hover {
+    text-decoration: underline;
 }
-html.tema-escuro .painel-titulo {
-    color: #ad9ee6;
-}
-html.tema-escuro .painel-texto {
-    color: #c5c5c5;
-}
-html.tema-escuro .painel-botoes button {
-    border: 1px solid #3c325d;
-    background: #372d58;
-    color: #ae9ae9;
-}
-html.tema-escuro .painel-botoes button.perigo {
-    background: #302940;
-    color: #e08f8f;
-    border-color: #5d3232;
-}
-html.tema-escuro .presente.escolhido .informacoes h3 {
-    color: #bcb7cd;
-}
-html.tema-escuro .quem-vai-dar {
-    color: #94dcb5;
-}
-html.tema-escuro .quem-vai-dar strong {
-    color: #dbe6e0;
-}
-html.tema-escuro .liberar {
-    border: 1px solid #3c325d;
-    background: #302940;
-    color: #ae9ae9;
-}
-html.tema-escuro .pix-campos label {
-    color: #cdcdcd;
-}
-html.tema-escuro .pix-campos input,
-html.tema-escuro .pix-campos select {
-    border: 1px solid #3c325d;
-    background: #302940;
-}
-html.tema-escuro .pix-status {
-    color: #bcb7cd;
-}
-html.tema-escuro .pix-avisados {
-    border-top: 1px solid #3c325d;
-}
-html.tema-escuro .pix-avisados-titulo {
-    color: #ad9ee6;
-}
-html.tema-escuro .pix-linha {
-    color: #dddbe6;
-}
-html.tema-escuro .pix-linha b {
-    color: #ad9ee6;
-}
-html.tema-escuro .pix-opcao {
-    color: #b1a4e0 !important;
-}
-html.tema-escuro .pix-aviso {
-    background: #655834;
-}
-html.tema-escuro .pix-aviso i {
-    color: #efd080;
-}
-html.tema-escuro .pix-aviso p {
-    color: #e6e3db;
-}
-html.tema-escuro .ver-comp {
-    border: 1px solid #3c325d;
-    background: #372d58;
-    color: #ae9ae9;
-}
-html.tema-escuro .visor-comp {
-    background: rgba(20,12,50,.85);
-}
-html.tema-escuro .visor-comp img {
+
+.botao-compartilhar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 46px;
+    margin-bottom: 18px;
+    color: #5A32D3;
     background: #fff;
+    border: 2px solid #5A32D3;
+    border-radius: 14px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
 }
-html.tema-escuro .visor-comp button {
-    color: #fff;
+
+
+/* ícone de presente (no lugar do círculo de marcar) */
+.icone-presente {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5A32D3;
+    background: #EEE9FF;
+    border-radius: 12px;
+    font-size: 16px;
 }
-html.tema-escuro .pix-confirma-msg {
-    background: #655834;
-    color: #e6e3db;
+
+
+/* ===========================
+        LINK PARA OS CONVIDADOS
+=========================== */
+
+.painel-link { background: #fff; border-radius: 14px; padding: 14px; margin: 0 0 16px; box-shadow: 0 4px 12px rgba(0,0,0,.05); }
+.painel-link[hidden] { display: none; }
+.painel-titulo { font-size: 14px; font-weight: 700; color: #4d2fb8; }
+.painel-texto { margin-top: 4px; font-size: 12px; color: #777; line-height: 1.4; }
+.painel-botoes { display: flex; gap: 8px; margin-top: 10px; }
+.painel-botoes button { flex: 1; border: 1px solid #ddd5f7; background: #eee9ff; color: #5A32D3; border-radius: 9px; padding: 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.painel-botoes button.perigo { background: #fff; color: #c03535; border-color: #f0cccc; }
+
+
+/* ===========================
+        PRESENTE ESCOLHIDO
+=========================== */
+
+.presente.escolhido .informacoes h3 { text-decoration: line-through; color: #8b82a8; }
+.quem-vai-dar { font-size: 12px; color: #2f8f5b; margin-top: 4px; }
+.quem-vai-dar strong { color: #1f6f43; }
+.liberar { border: 1px solid #ddd5f7; background: #fff; color: #5A32D3; border-radius: 8px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
+
+/* Pix (dono) */
+.pix-liga { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+.pix-liga input { width: 20px; height: 20px; accent-color: #5A32D3; flex-shrink: 0; }
+.pix-campos { margin-top: 10px; }
+.pix-campos[hidden] { display: none; }
+.pix-campos label { display: block; font-size: 12px; color: #666; margin: 10px 0 4px; }
+.pix-campos input, .pix-campos select { width: 100%; border: 1px solid #ddd5f7; border-radius: 10px; padding: 10px 12px; font-size: 14px; background: #fff; outline: none; font-family: inherit; }
+.pix-campos input:focus, .pix-campos select:focus { border-color: #5A32D3; }
+.pix-status { min-height: 16px; margin-top: 8px; font-size: 12px; color: #8b82a8; text-align: right; }
+.pix-avisados { margin-top: 10px; border-top: 1px solid #eee9ff; padding-top: 10px; }
+.pix-avisados[hidden] { display: none; }
+.pix-avisados-titulo { font-size: 13px; font-weight: 700; color: #4d2fb8; margin-bottom: 6px; }
+.pix-linha { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 5px 0; color: #2b2250; }
+.pix-linha b { color: #4d2fb8; font-size: 13px; }
+
+.pix-opcao { display: flex; align-items: center; gap: 8px; margin: 12px 0 !important; font-size: 13px !important; color: #3b2a7a !important; cursor: pointer; }
+.pix-opcao input { width: auto !important; accent-color: #5A32D3; }
+.pix-aviso { display: flex; gap: 10px; align-items: flex-start; background: #fff4d6; border: 1px solid #f0d58a; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.pix-aviso i { color: #d89b00; margin-top: 2px; }
+.pix-aviso p { font-size: 12.5px; line-height: 1.45; color: #5b4300; }
+.ver-comp { border: 1px solid #ddd5f7; background: #eee9ff; color: #5A32D3; border-radius: 8px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer; margin-left: 6px; }
+.visor-comp { position: fixed; inset: 0; background: rgba(20,12,50,.85); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.visor-comp img { max-width: 100%; max-height: 100%; border-radius: 12px; background: #fff; }
+.visor-comp button { position: absolute; top: 12px; right: 16px; border: 0; background: none; color: #fff; font-size: 32px; cursor: pointer; }
+
+.pix-confirma { margin-top: 10px; }
+.pix-confirma[hidden], .pix-confirma-msg[hidden], .pix-resumo[hidden] { display: none; }
+.pix-confirma-msg { background: #fff4d6; border: 1px solid #f0d58a; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700; color: #5b4300; }
+.pix-resumo { display: flex; flex-direction: column; gap: 2px; background: #f3f0fd; border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 12px; color: #6b6480; }
+.pix-resumo b { font-size: 15px; color: #4d2fb8; word-break: break-all; }
+.pix-botao { width: 100%; margin-top: 10px; border: 0; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; background: linear-gradient(135deg, #6d4bd8 0%, #4d2fb8 100%); box-shadow: 0 4px 10px rgba(77,47,184,.25); }
+.pix-botao.certo { background: linear-gradient(135deg, #2f9e6b 0%, #1f7a50 100%); box-shadow: 0 4px 10px rgba(31,122,80,.25); }
+.pix-botao:disabled { opacity: .6; }
+
+/* ========================================
+   SOMBRAS ROXAS - PADRÃO PLAN NEXUS
+======================================== */
+
+/* Cards de presentes */
+.presente,
+.progresso,
+.aviso,
+.painel-link {
+    border: 1px solid #ece9f5;
+    box-shadow:
+        0 4px 10px rgba(76, 48, 145, .20),
+        0 2px 5px rgba(90, 50, 211, .12);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
-html.tema-escuro .pix-resumo {
-    background: #372d58;
-    color: #bebac9;
+
+/* Efeito ao passar o mouse */
+.presente:hover,
+.progresso:hover,
+.painel-link:hover {
+    box-shadow:
+        0 7px 15px rgba(76, 48, 145, .25),
+        0 3px 7px rgba(90, 50, 211, .16);
 }
-html.tema-escuro .pix-resumo b {
-    color: #ad9ee6;
+
+/* Cards de aviso */
+.aviso {
+    box-shadow:
+        0 4px 10px rgba(76, 48, 145, .18),
+        0 2px 5px rgba(90, 50, 211, .10);
 }
-html.tema-escuro .pix-botao {
-    color: #fff;
-    background: linear-gradient(135deg, #4d2fab 0%, #3d2984 100%);
-    box-shadow: 0 4px 10px rgba(77,47,184,.25);
+
+/* Campos do modal */
+.modal-caixa input,
+.modal-caixa textarea,
+.modal-caixa select,
+.pix-campos input,
+.pix-campos select {
+    border: 1px solid #ded8ed;
+    border-radius: 12px;
+    box-shadow:
+        0 4px 9px rgba(76, 48, 145, .22),
+        0 2px 5px rgba(90, 50, 211, .15);
+    transition: .25s ease;
 }
-html.tema-escuro .pix-botao.certo {
-    background: linear-gradient(135deg, #287250 0%, #1b573c 100%);
-    box-shadow: 0 4px 10px rgba(31,122,80,.25);
+
+/* Hover dos campos */
+.modal-caixa input:hover,
+.modal-caixa textarea:hover,
+.modal-caixa select:hover,
+.pix-campos input:hover,
+.pix-campos select:hover {
+    border-color: #c9baf0;
+    box-shadow:
+        0 5px 12px rgba(76, 48, 145, .26),
+        0 2px 6px rgba(90, 50, 211, .18);
 }
-html.tema-escuro .presente,
-html.tema-escuro .progresso,
-html.tema-escuro .aviso,
-html.tema-escuro .painel-link {
-    border: 1px solid #3d325d;
-    box-shadow: 0 4px 10px rgba(9, 5, 18, 0.34), 0 2px 5px rgba(9, 5, 18, 0.204);
+
+/* Foco dos campos */
+.modal-caixa input:focus,
+.modal-caixa textarea:focus,
+.modal-caixa select:focus,
+.pix-campos input:focus,
+.pix-campos select:focus {
+    outline: none;
+    border-color: #A491F9;
+    box-shadow:
+        0 4px 12px rgba(76, 48, 145, .24),
+        0 0 0 3px rgba(164, 145, 249, .18);
 }
-html.tema-escuro .presente:hover,
-html.tema-escuro .progresso:hover,
-html.tema-escuro .painel-link:hover {
-    box-shadow: 0 7px 15px rgba(9, 5, 18, 0.425), 0 3px 7px rgba(9, 5, 18, 0.272);
+
+/* Painel de compartilhamento */
+.painel-link {
+    box-shadow:
+        0 5px 12px rgba(76, 48, 145, .20),
+        0 2px 5px rgba(90, 50, 211, .12);
 }
-html.tema-escuro .aviso {
-    box-shadow: 0 4px 10px rgba(9, 5, 18, 0.306), 0 2px 5px rgba(9, 5, 18, 0.17);
+
+/* Modal */
+.modal-caixa {
+    box-shadow:
+        0 12px 30px rgba(76, 48, 145, .22),
+        0 4px 12px rgba(90, 50, 211, .12);
 }
-html.tema-escuro .modal-caixa input,
-html.tema-escuro .modal-caixa textarea,
-html.tema-escuro .modal-caixa select,
-html.tema-escuro .pix-campos input,
-html.tema-escuro .pix-campos select {
-    border: 1px solid #3e325d;
-    box-shadow: 0 4px 9px rgba(9, 5, 18, 0.374), 0 2px 5px rgba(9, 5, 18, 0.255);
+
+/* Botão de adicionar presente */
+.novo-presente,
+.salvar,
+.pix-botao {
+    box-shadow:
+        0 5px 12px rgba(76, 48, 145, .25),
+        0 2px 5px rgba(90, 50, 211, .15);
 }
-html.tema-escuro .modal-caixa input:hover,
-html.tema-escuro .modal-caixa textarea:hover,
-html.tema-escuro .modal-caixa select:hover,
-html.tema-escuro .pix-campos input:hover,
-html.tema-escuro .pix-campos select:hover {
-    border-color: #3e325d;
-    box-shadow: 0 5px 12px rgba(9, 5, 18, 0.442), 0 2px 6px rgba(9, 5, 18, 0.306);
+
+/* Botão de compartilhar */
+.botao-compartilhar {
+    box-shadow:
+        0 4px 10px rgba(76, 48, 145, .16),
+        0 2px 5px rgba(90, 50, 211, .10);
 }
-html.tema-escuro .modal-caixa input:focus,
-html.tema-escuro .modal-caixa textarea:focus,
-html.tema-escuro .modal-caixa select:focus,
-html.tema-escuro .pix-campos input:focus,
-html.tema-escuro .pix-campos select:focus {
-    box-shadow: 0 4px 12px rgba(9, 5, 18, 0.408), 0 0 0 3px rgba(164, 145, 249, .18);
+
+/* Elementos complementares */
+.pix-aviso,
+.pix-resumo {
+    box-shadow:
+        0 4px 9px rgba(76, 48, 145, .12),
+        0 2px 4px rgba(90, 50, 211, .08);
 }
-html.tema-escuro .painel-link {
-    box-shadow: 0 5px 12px rgba(9, 5, 18, 0.34), 0 2px 5px rgba(9, 5, 18, 0.204);
+
+/* ========================================
+   SOMBRAS ROXAS - PLAN NEXUS
+======================================== */
+
+/* Cards de presentes */
+.presente,
+.pix-cartao,
+.aviso {
+    border: 1px solid #ece9f5;
+    box-shadow:
+        0 4px 10px rgba(76, 48, 145, .20),
+        0 2px 5px rgba(90, 50, 211, .12);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
-html.tema-escuro .modal-caixa {
-    box-shadow: 0 12px 30px rgba(9, 5, 18, 0.374), 0 4px 12px rgba(9, 5, 18, 0.204);
+
+/* Efeito ao passar o mouse */
+.presente:hover,
+.pix-cartao:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 7px 15px rgba(76, 48, 145, .25),
+        0 3px 7px rgba(90, 50, 211, .16);
 }
-html.tema-escuro .novo-presente,
-html.tema-escuro .salvar,
-html.tema-escuro .pix-botao {
-    box-shadow: 0 5px 12px rgba(76, 48, 145, .25), 0 2px 5px rgba(90, 50, 211, .15);
+
+/* Campos de identificação e formulário PIX */
+.caixa input[type="text"],
+.pix-form input[type="text"] {
+    border: 1px solid #ded8ed;
+    border-radius: 12px;
+    background: #faf9fd;
+    box-shadow:
+        0 4px 9px rgba(76, 48, 145, .22),
+        0 2px 5px rgba(90, 50, 211, .15);
+    transition: .25s ease;
 }
-html.tema-escuro .botao-compartilhar {
-    box-shadow: 0 4px 10px rgba(9, 5, 18, 0.272), 0 2px 5px rgba(9, 5, 18, 0.17);
+
+/* Hover dos campos */
+.caixa input[type="text"]:hover,
+.pix-form input[type="text"]:hover {
+    border-color: #c9baf0;
+    box-shadow:
+        0 5px 12px rgba(76, 48, 145, .26),
+        0 2px 6px rgba(90, 50, 211, .18);
 }
-html.tema-escuro .pix-aviso,
-html.tema-escuro .pix-resumo {
-    box-shadow: 0 4px 9px rgba(9, 5, 18, 0.204), 0 2px 4px rgba(9, 5, 18, 0.136);
+
+/* Foco dos campos */
+.caixa input[type="text"]:focus,
+.pix-form input[type="text"]:focus {
+    outline: none;
+    border-color: #A491F9;
+    box-shadow:
+        0 4px 12px rgba(76, 48, 145, .24),
+        0 0 0 3px rgba(164, 145, 249, .18);
 }
-html.tema-escuro .presente,
-html.tema-escuro .pix-cartao,
-html.tema-escuro .aviso {
-    border: 1px solid #3d325d;
-    box-shadow: 0 4px 10px rgba(9, 5, 18, 0.34), 0 2px 5px rgba(9, 5, 18, 0.204);
+
+/* Modal */
+.caixa {
+    box-shadow:
+        0 12px 30px rgba(76, 48, 145, .22),
+        0 4px 12px rgba(90, 50, 211, .12);
 }
-html.tema-escuro .presente:hover,
-html.tema-escuro .pix-cartao:hover {
-    box-shadow: 0 7px 15px rgba(9, 5, 18, 0.425), 0 3px 7px rgba(9, 5, 18, 0.272);
+
+/* Botões principais */
+.botao-dar,
+.confirmar,
+.pix-ja {
+    box-shadow:
+        0 5px 12px rgba(76, 48, 145, .25),
+        0 2px 5px rgba(90, 50, 211, .15);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
-html.tema-escuro .caixa input[type="text"],
-html.tema-escuro .pix-form input[type="text"] {
-    border: 1px solid #3e325d;
-    background: #382d58;
-    box-shadow: 0 4px 9px rgba(9, 5, 18, 0.374), 0 2px 5px rgba(9, 5, 18, 0.255);
+
+.botao-dar:hover,
+.confirmar:hover,
+.pix-ja:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 16px rgba(76, 48, 145, .28),
+        0 3px 7px rgba(90, 50, 211, .18);
 }
-html.tema-escuro .caixa input[type="text"]:hover,
-html.tema-escuro .pix-form input[type="text"]:hover {
-    border-color: #3e325d;
-    box-shadow: 0 5px 12px rgba(9, 5, 18, 0.442), 0 2px 6px rgba(9, 5, 18, 0.306);
+
+/* Informações PIX */
+.pix-chave,
+.pix-ok {
+    box-shadow:
+        0 4px 9px rgba(76, 48, 145, .13),
+        0 2px 4px rgba(90, 50, 211, .08);
 }
-html.tema-escuro .caixa input[type="text"]:focus,
-html.tema-escuro .pix-form input[type="text"]:focus {
-    box-shadow: 0 4px 12px rgba(9, 5, 18, 0.408), 0 0 0 3px rgba(164, 145, 249, .18);
+
+/* Aviso PIX */
+.pix-aviso {
+    box-shadow:
+        0 4px 9px rgba(76, 48, 145, .12),
+        0 2px 4px rgba(90, 50, 211, .08);
 }
-html.tema-escuro .caixa {
-    box-shadow: 0 12px 30px rgba(9, 5, 18, 0.374), 0 4px 12px rgba(9, 5, 18, 0.204);
+
+/* Botão de anexar comprovante */
+.pix-anexar {
+    box-shadow:
+        0 4px 9px rgba(76, 48, 145, .15),
+        0 2px 4px rgba(90, 50, 211, .10);
 }
-html.tema-escuro .botao-dar,
-html.tema-escuro .confirmar,
-html.tema-escuro .pix-ja {
-    box-shadow: 0 5px 12px rgba(9, 5, 18, 0.425), 0 2px 5px rgba(9, 5, 18, 0.255);
+
+/* Toast */
+.toast {
+    box-shadow:
+        0 6px 18px rgba(76, 48, 145, .30),
+        0 2px 6px rgba(90, 50, 211, .18);
 }
-html.tema-escuro .botao-dar:hover,
-html.tema-escuro .confirmar:hover,
-html.tema-escuro .pix-ja:hover {
-    box-shadow: 0 8px 16px rgba(9, 5, 18, 0.476), 0 3px 7px rgba(9, 5, 18, 0.306);
-}
-html.tema-escuro .pix-chave,
-html.tema-escuro .pix-ok {
-    box-shadow: 0 4px 9px rgba(9, 5, 18, 0.221), 0 2px 4px rgba(9, 5, 18, 0.136);
-}
-html.tema-escuro .pix-aviso {
-    box-shadow: 0 4px 9px rgba(9, 5, 18, 0.204), 0 2px 4px rgba(9, 5, 18, 0.136);
-}
-html.tema-escuro .pix-anexar {
-    box-shadow: 0 4px 9px rgba(9, 5, 18, 0.255), 0 2px 4px rgba(9, 5, 18, 0.17);
-}
-html.tema-escuro .toast {
-    box-shadow: 0 6px 18px rgba(9, 5, 18, 0.51), 0 2px 6px rgba(9, 5, 18, 0.306);
-}
-html.tema-escuro .visor-pdf {
-    background: #302940;
-}
-html.tema-escuro .visor-pdf i {
-    color: #e9868d;
-}
-html.tema-escuro .visor-pdf p {
-    color: #dcdbe6;
-}
-html.tema-escuro .abrir-pdf {
-    background: #462a9a;
-    color: #fff;
-}
+
+
+/* comprovante em PDF */
+.visor-pdf { background: #fff; border-radius: 16px; padding: 22px 26px; text-align: center; max-width: 280px; }
+.visor-pdf i { font-size: 38px; color: #E0515B; }
+.visor-pdf p { margin: 8px 0 14px; font-weight: 600; color: #2b2550; font-size: 14px; }
+.abrir-pdf { display: inline-block; padding: 10px 22px; border-radius: 12px; background: #5A32D3; color: #fff; font-weight: 600; font-size: 13px; text-decoration: none; }

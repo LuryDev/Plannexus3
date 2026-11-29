@@ -1,0 +1,55 @@
+COMPRAS DOS PLANOS (Google Play Billing)
+========================================
+
+Como funciona
+  1. Dentro do app da Play Store, a tela Planos abre o pagamento da Google.
+  2. O app recebe um comprovante (purchaseToken) e manda para /api/compra.
+  3. O servidor pergunta ao Google se a compra é real. Se for, grava o plano
+     em usuarios/{uid} (plano + planoAte) e guarda o comprovante em
+     compras/{hash}, para ele não valer duas vezes nem em outra conta.
+  4. O servidor "consome" a compra no Google (isso também a confirma, o que
+     precisa ser feito em até 3 dias, senão o Google devolve o dinheiro).
+  Se a internet cair no meio, a tela Planos recupera a compra na próxima vez
+  que for aberta.
+
+Duração (cada compra SOMA ao que a pessoa já tem)
+  plannexus_passe      30 dias
+  plannexus_temporada  90 dias
+  plannexus_anual      365 dias
+  (para mudar: PRODUTOS em api/_compra.js; nomes/preços em js/planoPopup.js)
+
+O QUE VOCÊ PRECISA FAZER (só você consegue)
+  A) Play Console > Monetizar > Produtos > Produtos únicos: crie 3 produtos
+     com EXATAMENTE estes IDs e os preços de js/planoPopup.js
+     (R$ 9,90 / R$ 29,90 / R$ 59,90), e ative os três:
+        plannexus_passe   plannexus_temporada   plannexus_anual
+  B) Empacote o app com Play Billing ligado. No PWABuilder, marque a opção
+     "Google Play Billing" nas configurações do Android; no Bubblewrap, em
+     twa-manifest.json: "features": { "playBilling": { "enabled": true } },
+     depois bubblewrap update e bubblewrap build. Suba o novo AAB.
+  C) Conta de serviço para o servidor consultar o Google:
+       - Google Cloud (mesmo projeto do Firebase): ative a "Google Play
+         Android Developer API".
+       - Play Console > Usuários e permissões > Convidar usuários: convide o
+         e-mail da conta de serviço (termina em .iam.gserviceaccount.com)
+         com permissão de "Ver informações do app" e "Gerenciar pedidos e
+         assinaturas".
+       - Na Vercel, variável GOOGLE_PLAY_SERVICE_ACCOUNT com o JSON dessa
+         conta. Se ela não existir, o servidor usa a do Firebase
+         (FIREBASE_SERVICE_ACCOUNT), que também precisa ser convidada no
+         Play Console. (A liberação no Play Console pode levar horas.)
+  D) Publique o site, depois as regras (firestore.rules.txt tem o bloco
+     compras, que bloqueia qualquer acesso pelo app).
+  E) Teste: no Play Console > Configurações > Testes de licença, cadastre seu
+     e-mail. Instale o app pela faixa de teste e compre: as compras de teste
+     não cobram. Confira em usuarios/{seuUid} se plano e planoAte apareceram.
+
+Limites conhecidos
+  - Compra reembolsada ou contestada NÃO tira o plano sozinha (isso exige
+    notificações em tempo real do Google, ainda não feitas). Se acontecer,
+    apague plano/planoAte do usuário no Firestore.
+  - As compras só funcionam no app instalado pela Play Store. No navegador, a
+    tela mostra "Compre pelo app".
+  - Os preços mostrados vêm de js/planoPopup.js; o que a pessoa paga é o do
+    Play Console. Mantenha os dois iguais.
+  - Se mudar os IDs, mude também em js/compra.js.

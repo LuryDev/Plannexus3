@@ -98,12 +98,24 @@ html.tema-escuro .ganhos .tique {
     color: #dbe6df;
 }
 html.tema-escuro .assinar {
+    color: #fff;
+    background: linear-gradient(135deg, #8a71e6, #412a9e);
+    box-shadow: 0 8px 20px rgba(30, 16, 80, .5);
+}
+html.tema-escuro .assinar:disabled {
     color: #bdb9ca;
     background: #392d58;
+    box-shadow: none;
 }
 html.tema-escuro .aviso-breve {
     color: #bdb9ca;
 }
+html.tema-escuro .aviso-breve a {
+    color: #cdbcff;
+}
+html.tema-escuro .resultado-compra.ok { background: #1c3a2b; color: #7fd8a4; }
+html.tema-escuro .resultado-compra.pendente { background: #3d3216; color: #f0d58a; }
+html.tema-escuro .resultado-compra.erro { background: #4a2328; color: #ffb4b4; }
 html.tema-escuro .compara .cabeca {
     color: #bdb8cc;
 }

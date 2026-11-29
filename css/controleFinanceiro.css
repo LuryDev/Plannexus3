@@ -1,162 +1,484 @@
-/* ==========================================================
-   css/escuro/controleFinanceiro.css  -  versao escura de css/controleFinanceiro.css
-   ----------------------------------------------------------
-   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
-   versao escura, com o mesmo tom. So vale com o tema escuro
-   ligado (a classe tema-escuro no <html>).
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
 
-   Fica separado por tela de proposito: num arquivo so, a regra
-   de uma tela vazava para as outras.
+body {
+    background: #f4f4f8;
+    color: #222;
+}
 
-   Para corrigir uma cor pontual, escreva no fim de
-   css/temaEscuro.css - la manda mais que aqui.
-   ========================================================== */
-html.tema-escuro body {
-    background: #2d2d58;
-    color: #e9e9e9;
+.app {
+    width: 100%;
+    max-width: 430px;
+    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
+    margin: auto;
+    background: #f4f4f8;
 }
-html.tema-escuro .app {
-    background: #2d2d58;
+
+main {
+    padding: 20px;
 }
-html.tema-escuro .modal-caixa {
-    background: #302940;
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 50, 0.45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
 }
-html.tema-escuro .filtroControle {
-    border: 1px solid #3c325d;
-    background: #302940;
-    color: #bebac9;
+
+.modal[hidden] {
+    display: none;
 }
-html.tema-escuro .filtroControle.ativo {
-    background: #462a9a;
+
+.modal-caixa {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 22px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    animation: subir 0.25s ease;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;   /* em tela estreita o botão "Novo Item" desce para a linha de baixo em vez de estourar */
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.filtroControle {
+    border: 1px solid #ddd5f7;
+    background: white;
+    color: #6b6480;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.filtroControle.ativo {
+    background: #5A32D3;
     border-color: #5A32D3;
     color: white;
 }
-html.tema-escuro .card {
-    background: #6d3131;
+
+.grafico {
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
 }
-html.tema-escuro .cardInvestimento {
-    background: #361564;
+
+.card {
+    background: rgb(151, 60, 60);
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+}
+
+.cardInvestimento {
+    background: #47158c;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+
     color: rgb(226, 201, 232);
 }
-html.tema-escuro .cardReceita {
-    background: #6a34b7;
+
+.cardReceita {
+    background: #925edb;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+
     color: rgb(40, 8, 48);
 }
-html.tema-escuro .card h3 {
+
+.card h3 {
+    font-size: 16px;
     color: white;
+    margin-bottom: 6px;
 }
-html.tema-escuro .titulo h2 {
-    color: #e9e9e9;
+
+.titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
 }
-html.tema-escuro header {
-    background: #302940;
-    border-bottom: 1px solid #443f50;
+
+.titulo h2 {
+    font-size: 18px;
+    color: #222;
+    font-weight: 700;
 }
-html.tema-escuro header h1 {
-    color: #ad9ee6;
+
+header {
+    height: 70px;
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #eee;
+    gap: 15px;
 }
-html.tema-escuro .voltar {
-    background: #372d58;
-    color: #ae9ae9;
+
+header h1 {
+    font-size: 21px;
+    color: #4d2fb8;
+    font-weight: 700;
 }
-html.tema-escuro .voltar:hover {
-    background: #403465;
+
+.voltar {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    background: #eee9ff;
+    color: #5A32D3;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
 }
-html.tema-escuro .orcamento h3 {
-    color: #e9e9e9;
+
+.voltar:hover {
+    background: #ddd5f7;
+    transform: translateX(-2px);
 }
-html.tema-escuro .modal-caixa {
-    background: #302940;
+
+.orcamento {
+    margin: 0 auto;
+    margin-bottom: 20px;
+    margin-top: 20px;
 }
-html.tema-escuro .modal-topo h2 {
-    color: #ad9ee6;
+
+.orcamento h3 {
+    font-size: 18px;
+    color: #222;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
 }
-html.tema-escuro .fechar {
-    background: #372d58;
-    color: #ae9ae9;
+
+.botaonovo {
+    display: flex;
+    justify-content: center;
 }
-html.tema-escuro .modal-caixa label {
-    color: #bebac9;
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 50, 0.45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
 }
-html.tema-escuro .modal-caixa input,
-html.tema-escuro .modal-caixa textarea,
-html.tema-escuro .modal-caixa select {
-    border: 1px solid #3c325d;
-    background: #342d58;
-    color: #e9e9e9;
+
+.modal[hidden] {
+    display: none;
 }
-html.tema-escuro .salvar {
+
+.modal-caixa {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 22px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    animation: subir 0.25s ease;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.modal-topo h2 {
+    font-size: 18px;
+    color: #4d2fb8;
+}
+
+.fechar {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 10px;
+    background: #eee9ff;
+    color: #5A32D3;
+    cursor: pointer;
+}
+
+.modal-caixa label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b6480;
+    margin-top: 6px;
+}
+
+.modal-caixa input,
+.modal-caixa textarea,
+.modal-caixa select {
+    width: 100%;
+    border: 1px solid #ddd5f7;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    background: #faf9ff;
+    color: #222;
+    outline: none;
+    resize: vertical;
+}
+
+.modal-caixa input:focus,
+.modal-caixa textarea:focus,
+.modal-caixa select:focus {
+    border-color: #5A32D3;
+}
+
+.duplo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+.duplo>div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.salvar {
+    margin-top: 14px;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
     color: white;
-    background: linear-gradient(135deg, #4d2fab 0%, #3d2984 100%);
+    background: linear-gradient(135deg, #6d4bd8 0%, #4d2fb8 100%);
+    cursor: pointer;
 }
-html.tema-escuro .mensagem {
-    color: #e08f8f;
+
+.salvar:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
-html.tema-escuro button {
-    background: #462a9a;
-    color: #e7e6ea;
+
+.mensagem {
+    font-size: 13px;
+    color: #c03535;
+    text-align: center;
+    min-height: 16px;
 }
-html.tema-escuro .grafico-titulo {
-    color: #bebac9;
+
+@media (min-width: 600px) {
+    .modal {
+        align-items: center;
+    }
+
+    .modal-caixa {
+        border-radius: 20px;
+    }
 }
-html.tema-escuro .legenda-cat {
-    color: #dddbe6;
+
+button {
+    background: #5A32D3;
+    border-color: #5A32D3;
+    border-radius: 99px;
+    color: white;
+    padding: 6px 12px;
+    font-size: 12px;
 }
-html.tema-escuro .legenda-cat .vazio {
-    color: #bcb7cd;
-}
-html.tema-escuro .card,
-html.tema-escuro .cardInvestimento,
-html.tema-escuro .cardReceita {
+.grafico-titulo { font-size: 13px; font-weight: 600; color: #6b6480; text-align: center; margin: 14px 0 6px; }
+.grafico-simples { max-width: 320px; }
+.legenda-cat { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin: 10px 0 4px; font-size: 12px; color: #2b2250; }
+.legenda-cat li { display: flex; align-items: center; gap: 6px; }
+.legenda-cat i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.legenda-cat .vazio { color: #8b82a8; }
+
+/* ==========================================
+   IDENTIDADE VISUAL PLAN NEXUS
+   SOMBRAS ROXAS EM CARDS E INPUTS
+========================================== */
+
+/* CARDS PRINCIPAIS */
+
+.card,
+.cardInvestimento,
+.cardReceita {
+    border-radius: 20px;
     border: 1px solid rgba(90, 50, 211, 0.12);
-    box-shadow: 0 4px 12px rgba(90, 50, 211, 0.13), 0 8px 22px rgba(90, 50, 211, 0.12);
+
+    box-shadow:
+        0 4px 12px rgba(90, 50, 211, 0.13),
+        0 8px 22px rgba(90, 50, 211, 0.12);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
 }
-html.tema-escuro .card {
-    background: linear-gradient(135deg, #241178, #4a14f0);
+
+/* Card padrão */
+
+.card {
+    background: linear-gradient(135deg, #2a0da9, #845cff);
     color: #fff;
 }
-html.tema-escuro .cardInvestimento {
-    background: linear-gradient(135deg, #4f3393, #1e1444);
+
+/* Card investimento */
+
+.cardInvestimento {
+    background: linear-gradient(135deg, #6840C8, #1e1444);
     color: #fff;
 }
-html.tema-escuro .cardReceita {
-    background: linear-gradient(135deg, #5538da, #5633ac);
+
+/* Card receita */
+
+.cardReceita {
+    background: linear-gradient(135deg, #927eef, #7954D6);
     color: #fff;
 }
-html.tema-escuro .card:hover,
-html.tema-escuro .cardInvestimento:hover,
-html.tema-escuro .cardReceita:hover {
-    box-shadow: 0 6px 16px rgba(90, 50, 211, 0.20), 0 12px 28px rgba(90, 50, 211, 0.18);
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.card:hover,
+.cardInvestimento:hover,
+.cardReceita:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 16px rgba(90, 50, 211, 0.20),
+        0 12px 28px rgba(90, 50, 211, 0.18);
 }
-html.tema-escuro .modal-caixa {
-    box-shadow: 0 8px 20px rgba(9, 5, 18, 0.204), 0 15px 35px rgba(9, 5, 18, 0.306);
+
+/* MODAL */
+
+.modal-caixa {
+    box-shadow:
+        0 8px 20px rgba(90, 50, 211, 0.12),
+        0 15px 35px rgba(90, 50, 211, 0.18);
 }
-html.tema-escuro .modal-caixa input,
-html.tema-escuro .modal-caixa textarea,
-html.tema-escuro .modal-caixa select {
-    border: 1px solid #3c325d;
-    background: #342d58;
-    box-shadow: 0 3px 9px rgba(9, 5, 18, 0.6), 0 1px 3px rgba(9, 5, 18, 0.085);
+
+/* INPUTS, SELECTS E TEXTAREAS */
+
+.modal-caixa input,
+.modal-caixa textarea,
+.modal-caixa select {
+    border: 1px solid #DDD5F7;
+    border-radius: 12px;
+
+    background: #FAF9FF;
+
+    box-shadow:
+        0 3px 9px rgba(90, 50, 211, 0.551),
+        0 1px 3px rgba(90, 50, 211, 0.05);
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
 }
-html.tema-escuro .modal-caixa input:focus,
-html.tema-escuro .modal-caixa textarea:focus,
-html.tema-escuro .modal-caixa select:focus {
-    box-shadow: 0 0 0 3px rgba(164, 145, 249, 0.18), 0 5px 14px rgba(9, 5, 18, 0.238);
+
+/* DESTAQUE AO SELECIONAR */
+
+.modal-caixa input:focus,
+.modal-caixa textarea:focus,
+.modal-caixa select:focus {
+    border-color: #5A32D3;
+
+    box-shadow:
+        0 0 0 3px rgba(164, 145, 249, 0.18),
+        0 5px 14px rgba(90, 50, 211, 0.14);
 }
-html.tema-escuro .filtroControle {
-    box-shadow: 0 3px 9px rgba(9, 5, 18, 0.136);
+
+/* FILTROS */
+
+.filtroControle {
+    box-shadow:
+        0 3px 9px rgba(90, 50, 211, 0.08);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
 }
-html.tema-escuro .filtroControle:hover {
-    box-shadow: 0 5px 13px rgba(9, 5, 18, 0.6);
+
+.filtroControle:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 13px rgba(90, 50, 211, 0.388);
 }
-html.tema-escuro .salvar {
-    box-shadow: 0 5px 13px rgba(89, 48, 213, 0.24);
+
+/* GRÁFICOS */
+
+.grafico {
+    filter: drop-shadow(0 4px 8px rgba(145, 108, 255, 0.732));
+    
 }
-html.tema-escuro .salvar:hover {
-    box-shadow: 0 7px 18px rgba(90, 50, 211, 0.30);
+
+/* BOTÃO SALVAR */
+
+.salvar {
+    box-shadow:
+        0 5px 13px rgba(89, 48, 213, 0.24);
 }
-html.tema-escuro .orcamento {
-    background: #302940;
-    border: 1px solid #3d325d;
-    box-shadow: 0 5px 14px rgba(9, 5, 18, 0.17), 0 9px 22px rgba(9, 5, 18, 0.136);
+
+.salvar:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(90, 50, 211, 0.30);
 }
+
+.grafico-simples {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 280px !important;
+    margin: 0 auto;
+}
+
+.orcamento {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ECE9F5;
+    border-radius: 20px;
+    box-shadow:
+        0 5px 14px rgba(90, 50, 211, .10),
+        0 9px 22px rgba(90, 50, 211, .08);
+}
+
+
+/* "Novo Item" alinhado à direita; em tela estreita desce inteiro para a linha de baixo */
+.filtros .botao-novo { margin-left: auto; }

@@ -1,127 +1,401 @@
-/* ==========================================================
-   css/escuro/notificacoes.css  -  versao escura de css/notificacoes.css
-   ----------------------------------------------------------
-   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
-   versao escura, com o mesmo tom. So vale com o tema escuro
-   ligado (a classe tema-escuro no <html>).
+/* ==========================================
+   PÁGINA "NOTIFICAÇÕES"
+   Reaproveita as variáveis e o padrão visual
+   já usados em pessoas.css / evento.css
+   ========================================== */
 
-   Fica separado por tela de proposito: num arquivo so, a regra
-   de uma tela vazava para as outras.
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
 
-   Para corrigir uma cor pontual, escreva no fim de
-   css/temaEscuro.css - la manda mais que aqui.
-   ========================================================== */
-html.tema-escuro {
-    --roxo: #462a9a;
-    --roxo-escuro: #3d2984;
-    --roxo-claro: #5e3fe8;
-    --fundo: #2d2d58;
-    --branco: #302940;
-    --texto: #eaeaea;
-    --cinza: #c5c5c5;
-    --sombra: 0 8px 20px rgba(9, 5, 18, 0.255);
+:root {
+    --roxo: #5A32D3;
+    --roxo-escuro: #4D2FB8;
+    --roxo-claro: #A491F9;
+    --fundo: #F4F4F8;
+    --branco: #FFFFFF;
+    --texto: #1F1F1F;
+    --cinza: #777;
+    --radius: 18px;
+    --sombra: 0 8px 20px rgba(77, 47, 184, 0.15);
 }
-html.tema-escuro body {
-    color: var(--texto-txt);
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
 }
-html.tema-escuro header h2 {
-    color: var(--roxo-txt);
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    min-height: calc(100vh / var(--zoom, 1)); min-height: calc(100dvh / var(--zoom, 1));
+    margin: auto;
+    padding: 20px;
 }
-html.tema-escuro .voltar {
-    background: #352d58;
-    color: var(--roxo-txt);
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
 }
-html.tema-escuro .voltar:hover {
-    color: #e7e6ea;
+
+header h2 {
+    color: var(--roxo);
+    font-size: 22px;
+    font-weight: 700;
 }
-html.tema-escuro .paginaNotificacoes h3 {
-    color: var(--texto-txt);
+
+.voltar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: #EDE9FF;
+    color: var(--roxo);
+    border-radius: 12px;
+    font-size: 20px;
+    transition: all .2s ease;
 }
-html.tema-escuro .estado-notificacoes {
-    color: var(--cinza-txt);
+
+.voltar:hover {
+    background: var(--roxo);
+    color: white;
+    transform: translateX(-2px);
 }
-html.tema-escuro .btn-aceitar {
-    color: #e7e6ea;
+
+.paginaNotificacoes section {
+    margin-bottom: 25px;
 }
-html.tema-escuro .btn-recusar {
-    background: #3a2d58;
-    color: var(--cinza-txt);
+
+.paginaNotificacoes h3 {
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--texto);
 }
-html.tema-escuro .btn-recusar:hover {
-    background: #413465;
+
+.estado-notificacoes {
+    padding: 16px;
+    background: var(--branco);
+    border-radius: var(--radius);
+    color: var(--cinza);
+    font-size: 13px;
 }
-html.tema-escuro .btn-marcar-lido {
-    background: #3a2d58;
-    color: var(--roxo-txt);
+
+.convite-card,
+.aviso-card {
+    background: var(--branco);
+    border-radius: var(--radius);
+    box-shadow: var(--sombra);
+    padding: 16px 18px;
+    margin-bottom: 12px;
 }
-html.tema-escuro .btn-marcar-lido:hover {
-    background: #413465;
+
+.convite-card p,
+.aviso-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
 }
-html.tema-escuro .btn-ver-aviso {
+
+.convite-acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-aceitar,
+.btn-recusar,
+.btn-marcar-lido {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.btn-aceitar {
+    background: var(--roxo);
+    color: white;
+}
+
+.btn-aceitar:hover {
+    background: var(--roxo-escuro);
+}
+
+.btn-recusar {
+    background: #F0EDF7;
+    color: var(--cinza);
+}
+
+.btn-recusar:hover {
+    background: #E2DCF3;
+}
+
+.btn-marcar-lido {
+    background: #F0EDF7;
+    color: var(--roxo);
+    width: 100%;
+}
+
+.btn-marcar-lido:hover {
+    background: #E2DCF3;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+
+.btn-ver-aviso {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
     color: #fff;
-    background: #462a9a;
+    text-decoration: none;
+    background: #5A32D3;
+    border-radius: 10px;
 }
-html.tema-escuro .preferencias label {
-    background: #302940;
-    box-shadow: 0 2px 8px rgba(9, 5, 18, 0.136);
+
+
+.preferencias {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
-html.tema-escuro .cartao-push {
-    background: #302940;
-    box-shadow: 0 2px 8px rgba(9, 5, 18, 0.136);
+
+.preferencias label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(90, 50, 211, .08);
+    cursor: pointer;
 }
-html.tema-escuro .btn-push {
+
+.preferencias input {
+    width: 18px;
+    height: 18px;
+    accent-color: #5A32D3;
+    flex: 0 0 auto;
+}
+
+
+.cartao-push {
+    padding: 14px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(90, 50, 211, .08);
+}
+
+.cartao-push p {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.btn-push {
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
     color: #fff;
-    background: #462a9a;
+    cursor: pointer;
+    background: #5A32D3;
+    border: 0;
+    border-radius: 10px;
 }
-html.tema-escuro .dica-atualizar {
-    color: #ad9ee6;
-    background: #382d58;
+
+.btn-push:disabled {
+    opacity: .6;
 }
-html.tema-escuro .dica-atualizar a {
-    color: #ae9ae9;
+
+
+.dica-atualizar {
+    margin-top: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #4D2FB8;
+    background: #EFEAFD;
+    border-radius: 10px;
 }
-html.tema-escuro .aviso-rotulo {
-    color: var(--cinza-txt);
+
+.dica-atualizar a {
+    font-weight: 600;
+    color: #5A32D3;
 }
-html.tema-escuro .aviso-icone.cor-roxo {
-    color: #ae9ae9;
-    background: #382d58;
+
+
+/* ===== AVISOS COM ÍCONE ===== */
+
+.aviso-topo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
 }
-html.tema-escuro .aviso-icone.cor-azul {
-    color: #80a3ef;
-    background: #2d3b58;
+
+.aviso-corpo {
+    flex: 1;
+    min-width: 0;
 }
-html.tema-escuro .aviso-icone.cor-verde {
-    color: #dbe6df;
-    background: #346544;
+
+.aviso-corpo p {
+    margin-bottom: 0;
 }
-html.tema-escuro .aviso-icone.cor-laranja {
-    color: #efa080;
-    background: #583f2d;
+
+.aviso-rotulo {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cinza);
 }
-html.tema-escuro .aviso-icone.cor-vermelho {
-    color: #ec8383;
-    background: #582d2d;
+
+.aviso-icone {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border-radius: 12px;
 }
-html.tema-escuro .aviso-icone.cor-amarelo {
-    color: #efc280;
-    background: #655b34;
+
+.aviso-icone.cor-roxo     { color: #5A32D3; background: #EFEAFD; }
+.aviso-icone.cor-azul     { color: #2563EB; background: #E4EDFF; }
+.aviso-icone.cor-verde    { color: #15803D; background: #DDF5E5; }
+.aviso-icone.cor-laranja  { color: #C2410C; background: #FFEBDD; }
+.aviso-icone.cor-vermelho { color: #B91C1C; background: #FDE2E2; }
+.aviso-icone.cor-amarelo  { color: #A16207; background: #FEF3C7; }
+
+.aviso-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
 }
-html.tema-escuro .btn-todas-lidas {
-    color: #ae9ae9;
-    background: #382d58;
+
+.aviso-acoes .btn-ver-aviso {
+    margin-right: 0;
 }
-html.tema-escuro header .btn-config {
-    color: var(--roxo-txt);
-    background: #352d58;
+
+.btn-todas-lidas {
+    display: block;
+    margin: 0 0 12px auto;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5A32D3;
+    cursor: pointer;
+    background: #EFEAFD;
+    border: 0;
+    border-radius: 10px;
 }
-html.tema-escuro header .btn-config[aria-expanded="true"] {
-    color: #e7e6ea;
+
+
+/* ===== VERSÃO ENXUTA ===== */
+
+header .btn-config {
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    color: var(--roxo);
+    cursor: pointer;
+    background: #EDE9FF;
+    border: 0;
+    border-radius: 12px;
 }
-html.tema-escuro .btn-lido {
-    color: var(--roxo-txt);
-    background: #362d58;
+
+header .btn-config[aria-expanded="true"] {
+    color: #fff;
+    background: var(--roxo);
 }
-html.tema-escuro .btn-lido:hover {
-    color: #e7e6ea;
+
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.titulo-secao h3 {
+    margin-bottom: 0;
+}
+
+.titulo-secao .btn-todas-lidas {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+    background: none;
+}
+
+.btn-todas-lidas[hidden] {
+    display: none;
+}
+
+.aviso-card.compacto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+}
+
+.aviso-card.clicavel {
+    cursor: pointer;
+}
+
+.aviso-card.compacto .aviso-corpo p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.btn-lido {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+    color: var(--roxo);
+    cursor: pointer;
+    background: #F4F1FF;
+    border: 0;
+    border-radius: 50%;
+}
+
+.btn-lido:hover {
+    color: #fff;
+    background: var(--roxo);
+}
+
+.estado-notificacoes.vazio {
+    padding: 28px 16px;
+    text-align: center;
+    background: none;
+    box-shadow: none;
+}
+
+.configuracoes .titulo-pref {
+    margin-top: 20px;
+}
+
+.preferencias label {
+    padding: 10px 12px;
+    font-size: 13px;
 }

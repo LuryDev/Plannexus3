@@ -1,192 +1,514 @@
-/* ==========================================================
-   css/escuro/blocoNotas.css  -  versao escura de css/blocoNotas.css
-   ----------------------------------------------------------
-   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
-   versao escura, com o mesmo tom. So vale com o tema escuro
-   ligado (a classe tema-escuro no <html>).
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-   Fica separado por tela de proposito: num arquivo so, a regra
-   de uma tela vazava para as outras.
+:root {
+    --roxo: #5A32D3;
+    --roxo-escuro: #4D2FB8;
+    --roxo-claro: #A491F9;
+    --fundo: #f5f5f9;
+    --texto: #25213a;
+    --cinza: #77738a;
+    --borda: #ece9f5;
+    --sombra: 0 10px 28px rgba(58, 35, 130, .09);
+}
 
-   Para corrigir uma cor pontual, escreva no fim de
-   css/temaEscuro.css - la manda mais que aqui.
-   ========================================================== */
-html.tema-escuro body {
-    color: var(--texto-txt);
+* { box-sizing: border-box; }
+
+html, body {
+    min-height: 100%;
+    margin: 0;
 }
-html.tema-escuro body > header {
-    color: #e7e6ea;
-    background: linear-gradient(115deg, #32147A 0%, #462a9a 55%, #4c20df 100%);
-    box-shadow: 0 10px 25px rgba(9, 5, 18, 0.34);
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Poppins', Arial, sans-serif;
+    padding: 0 16px 40px;
 }
-html.tema-escuro body > header a {
-    color: #e7e6ea;
+
+body > header {
+    width: 100%;
+    max-width: 430px;
+    min-height: 76px;
+    margin: 0 auto 24px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    background: linear-gradient(115deg, #32147A 0%, #5A32D3 55%, #8362F2 100%);
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 10px 25px rgba(90, 50, 211, .2);
 }
-html.tema-escuro main > section:first-child {
-    background: #302940;
+
+body > header a {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    font-size: 14px;
 }
-html.tema-escuro main > section:first-child h2 {
-    color: var(--texto-txt);
+
+body > header h1 {
+    margin: 0;
+    min-width: 0;
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
-html.tema-escuro main > section:first-child p {
-    color: var(--cinza-txt);
+
+main {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
 }
-html.tema-escuro main label {
-    color: #bcb8cc;
+
+main > section:first-child {
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    box-shadow: var(--sombra);
 }
-html.tema-escuro main input,
-html.tema-escuro #modalAnotacao input,
-html.tema-escuro #modalAnotacao textarea {
+
+main > section:first-child h2 {
+    margin: 0 0 5px;
+    color: var(--texto);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+main > section:first-child p {
+    margin: 0 0 22px;
+    color: var(--cinza);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+main label {
+    display: block;
+    margin: 0 0 8px;
+    color: #514b68;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+main input, #modalAnotacao input, #modalAnotacao textarea {
+    width: 100%;
     border: 1px solid #e7e2f2;
+    border-radius: 13px;
     background: #faf9fd;
-    color: var(--texto-txt);
+    color: var(--texto);
+    padding: 13px 14px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s;
 }
-html.tema-escuro main input:focus,
-html.tema-escuro #modalAnotacao input:focus,
-html.tema-escuro #modalAnotacao textarea:focus {
+
+main input:focus, #modalAnotacao input:focus, #modalAnotacao textarea:focus {
+    border-color: var(--roxo-claro);
     box-shadow: 0 0 0 3px rgba(90, 50, 211, 0.918);
 }
-html.tema-escuro main > section:first-child > div:nth-child(2) i {
-    color: #b9b1d2;
+
+main > section:first-child > div:nth-child(2) {
+    margin-bottom: 18px;
 }
-html.tema-escuro main > section:first-child > button,
-html.tema-escuro #botaoSalvar,
-html.tema-escuro #botaoConfirmarMensagem {
+
+main > section:first-child > div:nth-child(2) > div {
+    position: relative;
+}
+
+main > section:first-child > div:nth-child(2) i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9589bb;
+}
+
+main > section:first-child > div:nth-child(2) input {
+    padding-left: 40px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s, background .18s;
+}
+
+main > section:first-child > button,
+#botaoSalvar,
+#botaoConfirmarMensagem {
+    min-height: 45px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 13px;
     color: white;
+    background: linear-gradient(135deg, var(--roxo-claro), var(--roxo-escuro));
     box-shadow: 0 7px 16px rgba(90, 50, 211, 0.711);
+    font-size: 13px;
+    font-weight: 600;
 }
-html.tema-escuro main > section:first-child > button:hover,
-html.tema-escuro #botaoSalvar:hover,
-html.tema-escuro #botaoConfirmarMensagem:hover {
+
+main > section:first-child > button:hover,
+#botaoSalvar:hover,
+#botaoConfirmarMensagem:hover {
+    transform: translateY(-2px);
     box-shadow: 0 10px 20px rgba(90, 50, 211, 0.699);
 }
-html.tema-escuro #listaAnotacoes > * {
-    background: #302940;
-    box-shadow: 0 6px 18px rgba(9, 5, 18, 0.6);
+
+main > section[aria-label="Anotações do evento"] {
+    margin-top: 18px;
 }
-html.tema-escuro #mensagemVazia {
-    background: #302940;
-    border: 1px dashed #3d325d;
-    color: var(--cinza-txt);
+
+#listaAnotacoes {
+    display: grid;
+    gap: 12px;
 }
-html.tema-escuro #mensagemVazia h3 {
-    color: var(--texto-txt);
+
+#listaAnotacoes > * {
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 6px 18px rgba(59, 35, 130, 0.779);
 }
-html.tema-escuro #modalAnotacao,
-html.tema-escuro #modalMensagem {
+
+#mensagemVazia {
+    padding: 32px 20px;
+    text-align: center;
+    background: white;
+    border: 1px dashed #d9d1ef;
+    border-radius: 18px;
+    color: var(--cinza);
+}
+
+#mensagemVazia i {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--roxo-claro);
+    font-size: 30px;
+}
+
+#mensagemVazia h3 {
+    margin: 0 0 6px;
+    color: var(--texto);
+    font-size: 15px;
+}
+
+#mensagemVazia p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#modalAnotacao, #modalMensagem {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 18px;
     background: rgba(28, 18, 58, .55);
+    backdrop-filter: blur(5px);
 }
-html.tema-escuro #modalAnotacao > div,
-html.tema-escuro #modalMensagem > div {
+
+#modalAnotacao[hidden], #modalMensagem[hidden] { display: none; }
+
+#modalAnotacao > div, #modalMensagem > div {
+    width: 100%;
+    max-width: 420px;
+    max-height: calc(90vh / var(--zoom, 1)); max-height: calc(90dvh / var(--zoom, 1));
+    overflow: auto;
+    padding: 22px;
+    border-radius: 22px;
     background: white;
     box-shadow: 0 20px 60px rgba(20, 10, 50, 0.699);
 }
-html.tema-escuro #modalAnotacao h2,
-html.tema-escuro #modalMensagem h2 {
-    color: var(--texto-txt);
+
+#modalAnotacao > div > div:first-child,
+#modalMensagem > div > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
 }
-html.tema-escuro #botaoFecharAnotacao,
-html.tema-escuro #botaoFecharMensagem {
-    color: #bdb7cc;
-    background: #3a2d58;
+
+#modalAnotacao h2, #modalMensagem h2 {
+    margin: 0;
+    color: var(--texto);
+    font-size: 18px;
 }
-html.tema-escuro #botaoCancelar,
-html.tema-escuro #botaoCancelarMensagem {
-    border: 1px solid #40325d;
-    color: #bebac9;
-    background: #302940;
+
+#botaoFecharAnotacao, #botaoFecharMensagem {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 10px;
+    color: #655b80;
+    background: #f2eff9;
+    font-size: 15px;
 }
-html.tema-escuro #textoMensagem {
-    color: var(--cinza-txt);
+
+#formAnotacao > div { margin-bottom: 15px; }
+#modalAnotacao textarea { resize: vertical; min-height: 130px; }
+
+#formAnotacao > div:last-child,
+#modalMensagem > div > div:last-child {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
 }
-html.tema-escuro .secaoComentarios h4 {
-    color: var(--roxo-txt);
+
+#botaoCancelar, #botaoCancelarMensagem {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #e5e0ef;
+    border-radius: 12px;
+    color: #625b75;
+    background: white;
+    font-size: 12px;
+    font-weight: 600;
 }
-html.tema-escuro .comentarioItem p {
-    color: var(--texto-txt);
+
+#botaoSalvar { min-height: 42px; }
+#textoMensagem { color: var(--cinza); font-size: 13px; line-height: 1.6; }
+
+@media (max-width: 480px) {
+    body { padding: 0 12px 28px; }
+    body > header { margin-bottom: 18px; }
+    main > section:first-child { padding: 19px; }
 }
-html.tema-escuro .comentarioItem small {
-    color: var(--cinza-txt);
+
+.secaoComentarios {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borda);
 }
-html.tema-escuro .comentarioItem button {
-    color: var(--cinza-txt);
+
+.secaoComentarios h4 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--roxo);
+    text-transform: uppercase;
+    letter-spacing: .03em;
 }
-html.tema-escuro .comentarioVazio {
-    color: var(--cinza-txt);
+
+.listaComentarios {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
 }
-html.tema-escuro .formComentario button {
-    color: #e7e6ea;
+
+.comentarioItem {
+    padding: 10px 12px;
+    background: var(--fundo);
+    border-radius: 12px;
 }
-html.tema-escuro main input,
-html.tema-escuro #modalAnotacao input,
-html.tema-escuro #modalAnotacao textarea,
-html.tema-escuro .formComentario textarea {
+
+.comentarioItem p {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--texto);
+}
+
+.comentarioItem small {
+    color: var(--cinza);
+    font-size: 11px;
+}
+
+.comentarioItem button {
+    margin-top: 6px;
+    background: none;
+    border: none;
+    color: var(--cinza);
+    font-size: 11px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
+.comentarioVazio {
+    margin: 0;
+    font-size: 12px;
+    color: var(--cinza);
+}
+
+.formComentario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formComentario textarea {
+    min-height: 60px;
+    padding: 8px 10px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+}
+
+.formComentario button {
+    align-self: flex-end;
+    padding: 7px 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--roxo);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.formComentario button:hover {
+    background: var(--roxo-escuro);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   SOMBRAS ROXAS - PADRÃO PLAN NEXUS
+======================================== */
+
+/* Inputs e campos */
+main input,
+#modalAnotacao input,
+#modalAnotacao textarea,
+.formComentario textarea {
     border: 1px solid #ded8ed;
+    border-radius: 15px;
     background: #faf9fd;
-    box-shadow: 0 4px 9px rgba(76, 48, 145, 0.83), 0 2px 5px rgba(106, 58, 249, 0.889);
+    box-shadow:
+        0 4px 9px rgba(76, 48, 145, 0.83),
+        0 2px 5px rgba(106, 58, 249, 0.889);
+    transition: .25s ease;
 }
-html.tema-escuro main input:hover,
-html.tema-escuro #modalAnotacao input:hover,
-html.tema-escuro #modalAnotacao textarea:hover,
-html.tema-escuro .formComentario textarea:hover {
+
+/* Sombra ao passar o mouse */
+main input:hover,
+#modalAnotacao input:hover,
+#modalAnotacao textarea:hover,
+.formComentario textarea:hover {
     border-color: #c9baf0;
-    box-shadow: 0 5px 12px rgba(76, 48, 145, 0.838), 0 2px 6px rgba(90, 50, 211, .20);
+    box-shadow:
+        0 5px 12px rgba(76, 48, 145, 0.838),
+        0 2px 6px rgba(90, 50, 211, .20);
 }
-html.tema-escuro main input:focus,
-html.tema-escuro #modalAnotacao input:focus,
-html.tema-escuro #modalAnotacao textarea:focus,
-html.tema-escuro .formComentario textarea:focus {
+
+/* Sombra ao selecionar */
+main input:focus,
+#modalAnotacao input:focus,
+#modalAnotacao textarea:focus,
+.formComentario textarea:focus {
     border-color: #A491F9;
-    box-shadow: 0 4px 12px rgba(79, 29, 207, 0.575), 0 0 0 3px rgba(164, 145, 249, .18);
+    outline: none;
+    box-shadow:
+        0 4px 12px rgba(79, 29, 207, 0.575),
+        0 0 0 3px rgba(164, 145, 249, .18);
 }
-html.tema-escuro main > section {
-    border: 1px solid #3d325d;
-    background: #302940;
-    box-shadow: 0 5px 12px rgba(9, 5, 18, 0.6), 0 3px 7px rgba(9, 5, 18, 0.17);
+
+/* Cards principais */
+main > section {
+    border: 1px solid #ece9f5;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow:
+        0 5px 12px rgba(76, 48, 145, 0.815),
+        0 3px 7px rgba(90, 50, 211, .10);
 }
-html.tema-escuro #listaAnotacoes > * {
-    border: 1px solid #3d325d;
-    background: #302940;
-    box-shadow: 0 5px 11px rgba(9, 5, 18, 0.6), 0 2px 5px rgba(9, 5, 18, 0.6);
+
+/* Cards de anotações */
+#listaAnotacoes > * {
+    border: 1px solid #ece9f5;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow:
+        0 5px 11px rgba(94, 31, 253, 0.964),
+        0 2px 5px rgba(90, 50, 211, 0.752);
 }
-html.tema-escuro .comentarioItem {
-    border: 1px solid #3d325d;
-    box-shadow: 0 4px 9px rgba(9, 5, 18, 0.6), 0 2px 4px rgba(9, 5, 18, 0.6);
+
+/* Cards de comentários */
+.comentarioItem {
+    border: 1px solid #ece9f5;
+    border-radius: 13px;
+    box-shadow:
+        0 4px 9px rgba(76, 48, 145, 0.86),
+        0 2px 4px rgba(90, 50, 211, 0.974);
 }
-html.tema-escuro #mensagemVazia {
-    box-shadow: 0 5px 12px rgba(112, 56, 252, 0.681), 0 2px 5px rgba(9, 5, 18, 0.17);
+
+/* Mensagem vazia */
+#mensagemVazia {
+    box-shadow:
+        0 5px 12px rgba(112, 56, 252, 0.681),
+        0 2px 5px rgba(90, 50, 211, .10);
 }
-html.tema-escuro #modalAnotacao > div,
-html.tema-escuro #modalMensagem > div {
-    box-shadow: 0 12px 30px rgba(76, 48, 145, 0.796), 0 4px 12px rgba(90, 50, 211, .12);
+
+/* Modal */
+#modalAnotacao > div,
+#modalMensagem > div {
+    box-shadow:
+        0 12px 30px rgba(76, 48, 145, 0.796),
+        0 4px 12px rgba(90, 50, 211, .12);
 }
-html.tema-escuro button,
-html.tema-escuro #botaoSalvar,
-html.tema-escuro #botaoConfirmarMensagem,
-html.tema-escuro .formComentario button {
-    background: linear-gradient(135deg, #5e3fe8, #3d2984);
+button,
+#botaoSalvar,
+#botaoConfirmarMensagem,
+.formComentario button {
+    background: linear-gradient(135deg, #A491F9, #4D2FB8);
     color: #fff;
+    border: none;
+    padding: 8px;
+    border-radius: 16px;
+    font-weight: 600;
     box-shadow: 0 6px 15px rgba(90, 50, 211, .20);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
 }
-html.tema-escuro button:hover,
-html.tema-escuro #botaoSalvar:hover,
-html.tema-escuro #botaoConfirmarMensagem:hover,
-html.tema-escuro .formComentario button:hover {
+
+button:hover,
+#botaoSalvar:hover,
+#botaoConfirmarMensagem:hover,
+.formComentario button:hover {
+    transform: translateY(-2px);
     box-shadow: 0 9px 20px rgba(90, 50, 211, .28);
+    filter: brightness(1.04);
 }
-html.tema-escuro #botaoCancelar,
-html.tema-escuro #botaoCancelarMensagem,
-html.tema-escuro #botaoFecharAnotacao,
-html.tema-escuro #botaoFecharMensagem {
-    background: #382d58;
-    color: #ae9ae9;
-    border: 1px solid #3e325d;
-    box-shadow: 0 3px 9px rgba(9, 5, 18, 0.102);
+
+button:active {
+    transform: scale(.97);
 }
-html.tema-escuro #botaoCancelar:hover,
-html.tema-escuro #botaoCancelarMensagem:hover,
-html.tema-escuro #botaoFecharAnotacao:hover,
-html.tema-escuro #botaoFecharMensagem:hover {
-    background: #382d58;
-    box-shadow: 0 5px 12px rgba(9, 5, 18, 0.204);
+
+/* Botões secundários */
+#botaoCancelar,
+#botaoCancelarMensagem,
+#botaoFecharAnotacao,
+#botaoFecharMensagem {
+    background: #f3f0fc;
+    color: #5A32D3;
+    border: 1px solid #e5def8;
+    box-shadow: 0 3px 9px rgba(58, 35, 130, .06);
+}
+
+#botaoCancelar:hover,
+#botaoCancelarMensagem:hover,
+#botaoFecharAnotacao:hover,
+#botaoFecharMensagem:hover {
+    background: #eae4fc;
+    box-shadow: 0 5px 12px rgba(90, 50, 211, .12);
 }
