@@ -252,7 +252,7 @@
                             <strong>${escaparHTML(convite.emailConvidado)}</strong>
                             <span>Convite de ${escaparHTML(papelLegivel(convite.papel))} · aguardando resposta</span>
                         </div>
-                        <button type="button" class="botao-cancelar-convite" data-id="${documento.id}" title="Cancelar convite">
+                        <button type="button" class="botao-cancelar-convite" data-id="${escaparHTML(documento.id)}" title="Cancelar convite">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>

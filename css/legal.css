@@ -1,86 +1,46 @@
-/* Estilo das páginas privacidade.html e excluir-conta.html */
+/* ==========================================================
+   css/escuro/legal.css  -  versao escura de css/legal.css
+   ----------------------------------------------------------
+   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
+   versao escura, com o mesmo tom. So vale com o tema escuro
+   ligado (a classe tema-escuro no <html>).
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+   Fica separado por tela de proposito: num arquivo so, a regra
+   de uma tela vazava para as outras.
 
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    padding: 24px 16px 48px;
-    font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
-    color: #25213a;
-    background: #f5f5f9;
+   Para corrigir uma cor pontual, escreva no fim de
+   css/temaEscuro.css - la manda mais que aqui.
+   ========================================================== */
+html.tema-escuro body {
+    color: #dddbe6;
+    background: #2d2d58;
 }
-
-.legal {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 28px 24px 32px;
-    background: #fff;
-    border: 1px solid #ece9f5;
-    border-radius: 20px;
+html.tema-escuro .legal {
+    background: #302940;
+    border: 1px solid #3d325d;
 }
-
-.marca {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: #2D1A6B;
-    text-decoration: none;
+html.tema-escuro .marca {
+    color: #dddbe6;
 }
-
-.marca img { width: 40px; height: 40px; }
-
-h1 {
-    margin: 0 0 4px;
-    font-size: 1.6rem;
-    line-height: 1.25;
-    color: #2D1A6B;
+html.tema-escuro h1 {
+    color: #dddbe6;
 }
-
-h2 {
-    margin: 32px 0 8px;
-    font-size: 1.15rem;
-    color: #2D1A6B;
+html.tema-escuro h2 {
+    color: #dddbe6;
 }
-
-h3 {
-    margin: 20px 0 4px;
-    font-size: 1rem;
+html.tema-escuro a {
+    color: #ae9ae9;
 }
-
-p { margin: 0 0 12px; }
-
-ul, ol { margin: 0 0 12px; padding-left: 22px; }
-
-li { margin-bottom: 6px; }
-
-a { color: #5A32D3; }
-
-code {
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: #f1eefb;
-    font-size: .9em;
-    word-break: break-all;
+html.tema-escuro code {
+    background: #372d58;
 }
-
-.data { color: #6b6780; font-size: .9rem; margin-bottom: 20px; }
-
-.botao {
-    display: inline-block;
-    margin: 8px 0 4px;
-    padding: 12px 24px;
-    border-radius: 12px;
-    background: #5A32D3;
+html.tema-escuro .data {
+    color: #c5c1cc;
+}
+html.tema-escuro .botao {
+    background: #462a9a;
     color: #fff;
-    font-weight: 600;
-    text-decoration: none;
 }
-
-.rodape { margin-top: 32px; font-size: .9rem; color: #6b6780; }
+html.tema-escuro .rodape {
+    color: #c5c1cc;
+}

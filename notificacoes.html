@@ -86,7 +86,7 @@
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, sendEmailVerification } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
     import {
         getFirestore,
         collection,
@@ -125,15 +125,15 @@
         const convite = documento.data();
 
         return `
-            <div class="convite-card" data-id="${documento.id}">
+            <div class="convite-card" data-id="${escaparHTML(documento.id)}">
                 <p>
                     Você foi convidado(a) para o evento
                     <strong>${escaparHTML(convite.eventoNome || "Evento sem nome")}</strong>
                     como <strong>${escaparHTML(papelLegivel(convite.papel))}</strong>.
                 </p>
                 <div class="convite-acoes">
-                    <button type="button" class="btn-aceitar" data-id="${documento.id}" data-acao="aceitar">Aceitar</button>
-                    <button type="button" class="btn-recusar" data-id="${documento.id}" data-acao="recusar">Recusar</button>
+                    <button type="button" class="btn-aceitar" data-id="${escaparHTML(documento.id)}" data-acao="aceitar">Aceitar</button>
+                    <button type="button" class="btn-recusar" data-id="${escaparHTML(documento.id)}" data-acao="recusar">Recusar</button>
                 </div>
             </div>
         `;
@@ -175,8 +175,46 @@
         }
     }
 
+    // Responder a um convite exige e-mail confirmado: o convite é para um endereço de
+    // e-mail, então só quem comprovou ser dono dele pode aceitar ou recusar.
+    // (quem entra com o Google já vem confirmado)
+    async function emailConfirmado() {
+        try {
+            await usuarioAtual.reload();             // pode ter confirmado em outra aba
+            if (usuarioAtual.emailVerified) {
+                await usuarioAtual.getIdToken(true); // renova o login para o servidor ver a confirmação
+                return true;
+            }
+        } catch (erro) {
+            console.warn("Convite: não foi possível checar o e-mail:", erro && erro.code);
+        }
+        return false;
+    }
+
+    async function pedirConfirmacaoDeEmail() {
+        const reenviar = confirm(
+            "Para responder a um convite, você precisa confirmar seu e-mail (" + usuarioAtual.email + ").\n\n" +
+            "Abra o e-mail que enviamos, clique no link e volte aqui. Quer que eu envie o e-mail de novo?"
+        );
+        if (!reenviar) return;
+        try {
+            await sendEmailVerification(usuarioAtual);
+            alert("Enviamos o e-mail de confirmação. Veja também a caixa de spam.");
+        } catch (erro) {
+            // too-many-requests: já mandou há pouco
+            alert(erro && erro.code === "auth/too-many-requests"
+                ? "Já enviamos um e-mail há pouco. Aguarde alguns minutos e confira a caixa de entrada e o spam."
+                : "Não foi possível enviar agora. Tente de novo em instantes.");
+        }
+    }
+
     async function responderConvite(conviteId, convite, aceitar) {
         if (!convite || !usuarioAtual) return;
+
+        if (!(await emailConfirmado())) {
+            await pedirConfirmacaoDeEmail();
+            return;
+        }
 
         const cartao = listaConvites.querySelector(`[data-id="${conviteId}"].convite-card`);
         if (cartao) {
@@ -315,7 +353,7 @@
         const quando = quandoFoi(aviso.dataCriacao);
 
         return `
-            <div class="aviso-card compacto${destino ? " clicavel" : ""}" data-id="${documento.id}" data-tipo="${escaparHTML(aviso.tipo || "")}" data-destino="${escaparHTML(destino)}">
+            <div class="aviso-card compacto${destino ? " clicavel" : ""}" data-id="${escaparHTML(documento.id)}" data-tipo="${escaparHTML(aviso.tipo || "")}" data-destino="${escaparHTML(destino)}">
                 <span class="aviso-icone cor-${meta.cor}"><i class="fa-solid ${meta.icone}"></i></span>
                 <div class="aviso-corpo">
                     <small class="aviso-rotulo">${escaparHTML(meta.rotulo)}${quando ? " · " + escaparHTML(quando) : ""}</small>

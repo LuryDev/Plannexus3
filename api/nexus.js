@@ -470,7 +470,9 @@ export async function verificarToken(token, projectId, chaves = CHAVES_GOOGLE) {
 
     return {
         uid: payload.sub,
-        email: typeof payload.email === "string" ? payload.email : ""
+        email: typeof payload.email === "string" ? payload.email : "",
+        // só vale quando o Firebase confirmou que a pessoa é dona do e-mail
+        emailVerificado: payload.email_verified === true
     };
 }
 

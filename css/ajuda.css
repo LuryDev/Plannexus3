@@ -1,11 +1,40 @@
-/* Botão "?" de ajuda (reutilizável): pequeno ao lado de títulos e flutuante nas páginas públicas */
-.ajuda-btn { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #A491F9; background: #fff; color: #5A32D3; font: 700 12px/1 'Segoe UI', system-ui, sans-serif; cursor: pointer; padding: 0; flex-shrink: 0; vertical-align: middle; margin-left: 6px; }
-.ajuda-btn:focus-visible { outline: 3px solid #b9a6f5; outline-offset: 2px; }
-.ajuda-flutuante { position: fixed; bottom: 16px; right: max(16px, calc((50vw / var(--zoom, 1)) - 215px + 16px)); width: 46px; height: 46px; margin: 0; border: 0; border-radius: 50%; font-size: 20px; color: #fff; background: linear-gradient(135deg, #6d4bd8 0%, #4d2fb8 100%); box-shadow: 0 6px 16px rgba(77, 47, 184, .4); z-index: 60; }
-.ajuda-caixa { position: fixed; z-index: 70; width: min(320px, calc((100vw / var(--zoom, 1)) - 32px)); background: #fff; border: 1px solid #E7E3F6; border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(41, 36, 61, .22); font: 400 13px/1.45 'Segoe UI', system-ui, sans-serif; color: #29243D; }
-.ajuda-caixa[hidden] { display: none; }
-.ajuda-caixa b { display: block; color: #4D2FB8; font-size: 14px; margin-bottom: 4px; }
-.ajuda-caixa ul { margin: 6px 0 0 18px; }
-.ajuda-caixa li { margin-top: 4px; }
-.ajuda-caixa a { color: #5A32D3; font-weight: 600; text-decoration: none; display: inline-block; margin-top: 8px; }
-.ajuda-fechar { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: #8b82a8; font-size: 18px; cursor: pointer; }
+/* ==========================================================
+   css/escuro/ajuda.css  -  versao escura de css/ajuda.css
+   ----------------------------------------------------------
+   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
+   versao escura, com o mesmo tom. So vale com o tema escuro
+   ligado (a classe tema-escuro no <html>).
+
+   Fica separado por tela de proposito: num arquivo so, a regra
+   de uma tela vazava para as outras.
+
+   Para corrigir uma cor pontual, escreva no fim de
+   css/temaEscuro.css - la manda mais que aqui.
+   ========================================================== */
+html.tema-escuro .ajuda-btn {
+    background: #302940;
+    color: #ae9ae9;
+}
+html.tema-escuro .ajuda-btn:focus-visible {
+    outline: 3px solid #3c325d;
+}
+html.tema-escuro .ajuda-flutuante {
+    color: #fff;
+    background: linear-gradient(135deg, #4d2fab 0%, #3d2984 100%);
+    box-shadow: 0 6px 16px rgba(77, 47, 184, .4);
+}
+html.tema-escuro .ajuda-caixa {
+    background: #302940;
+    border: 1px solid #3b325d;
+    box-shadow: 0 10px 30px rgba(9, 5, 18, 0.374);
+    color: #dddbe6;
+}
+html.tema-escuro .ajuda-caixa b {
+    color: #ad9ee6;
+}
+html.tema-escuro .ajuda-caixa a {
+    color: #ae9ae9;
+}
+html.tema-escuro .ajuda-fechar {
+    color: #bcb7cd;
+}

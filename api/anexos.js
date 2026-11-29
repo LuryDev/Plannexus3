@@ -15,8 +15,9 @@
 
 import { iniciarFirebase, verificarToken } from "./nexus.js";
 import { limitesDoUsuario } from "./_plano.js";
+import { validarArquivo, maxBase64, MAX_BYTES_DOCUMENTO } from "./_arquivos.js";
 
-const MAX_BYTES = 2 * 1024 * 1024;
+const MAX_BYTES = MAX_BYTES_DOCUMENTO;   // 2 MB por arquivo
 const MAX_ARQUIVOS = 10;
 const PEDACO = 700 * 1024;   // caracteres base64 por documento (limite do Firestore é 1 MB)
 const EXTENSOES = ["pdf", "doc", "docx", "xls", "xlsx"];
@@ -41,13 +42,9 @@ function extensaoDe(nome) {
     return m ? m[1].toLowerCase() : "";
 }
 
-// confere o conteúdo real do arquivo (não só o nome)
+// confere o conteúdo real do arquivo (não só o nome): ver api/_arquivos.js
 export function conteudoCombina(ext, bytes) {
-    const inicio = (n) => Array.from(bytes.slice(0, n));
-    if (ext === "pdf") return String.fromCharCode.apply(null, inicio(5)) === "%PDF-";
-    if (ext === "docx" || ext === "xlsx") { const b = inicio(4); return b[0] === 0x50 && b[1] === 0x4b && b[2] === 3 && b[3] === 4; }
-    if (ext === "doc" || ext === "xls") { const b = inicio(4); return b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0; }
-    return false;
+    return validarArquivo(ext, bytes).ok;
 }
 
 async function permissao(fb, eventoId, uid, soGestor) {
@@ -149,10 +146,13 @@ export default async function handler(req, res) {
                 });
             }
             const base64 = String(corpo.base64 || "").replace(/^data:[^,]*,/, "");
+            // tamanho primeiro, antes de qualquer conferência ou decodificação
+            if (base64.length > maxBase64(MAX_BYTES)) return res.status(413).json({ erro: "O arquivo deve ter até 2 MB." });
             if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) return res.status(400).json({ erro: "Arquivo inválido." });
             const bytes = Buffer.from(base64, "base64");
-            if (bytes.length === 0 || bytes.length > MAX_BYTES) return res.status(400).json({ erro: "O arquivo deve ter até 2 MB." });
-            if (!conteudoCombina(ext, bytes)) return res.status(400).json({ erro: "O conteúdo do arquivo não corresponde ao tipo " + ext.toUpperCase() + "." });
+            if (bytes.length === 0 || bytes.length > MAX_BYTES) return res.status(413).json({ erro: "O arquivo deve ter até 2 MB." });
+            const conferido = validarArquivo(ext, bytes);
+            if (!conferido.ok) return res.status(400).json({ erro: conferido.erro });
 
             const partes = Math.ceil(base64.length / PEDACO);
             const ref = await fb.db.collection("anexos").add({

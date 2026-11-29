@@ -31,6 +31,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { iniciarFirebase, verificarToken } from "./nexus.js";
 import { enviarPush, categoriasDesligadas } from "./_push.js";
+import { confirmacoesAtingiramLimite } from "./_limites.js";
 
 function texto(v, max) {
     return String(v || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -412,6 +413,11 @@ export default async function handler(req, res) {
                 if (regras.parentesco) relacao = RELACOES.includes(corpo.relacao) ? corpo.relacao : "";
             }
 
+            // teto por evento: segura quem enche o banco trocando de e-mail e de aparelho
+            if (await confirmacoesAtingiramLimite(fb.db, eventoId)) {
+                return res.status(429).json({ erro: "Este evento já recebeu o máximo de respostas pelo link. Fale com o organizador." });
+            }
+
             const ref = fb.db.collection("presencas").doc(eventoId + "_" + hashDoEmail(email));
 
             try {
@@ -473,6 +479,6 @@ export default async function handler(req, res) {
         return res.status(400).json({ erro: "Ação inválida." });
     } catch (erro) {
         console.error("PRESENCA: erro", erro.code || "", erro.message);
-        return res.status(500).json({ erro: "Não foi possível concluir.", detalhe: String(erro.code || erro.message || "").slice(0, 120) });
+        return res.status(500).json({ erro: "Não foi possível concluir." });
     }
 }

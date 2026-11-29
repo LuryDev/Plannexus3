@@ -57,7 +57,9 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
     event.notification.close();
 
-    const destino = new URL((event.notification.data && event.notification.data.url) || "/notificacoes.html", self.location.origin).href;
+    let destino = new URL((event.notification.data && event.notification.data.url) || "/notificacoes.html", self.location.origin);
+    if (destino.origin !== self.location.origin) destino = new URL("/notificacoes.html", self.location.origin);   // nunca abre outro site
+    destino = destino.href;
 
     event.waitUntil(
         self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((janelas) => {

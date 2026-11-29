@@ -316,7 +316,13 @@
         }
 
         function montarCsv(linhas) {
-            const cel = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+            // Nomes vêm de convidados SEM login. Uma célula começando com = + - @ vira fórmula no Excel
+            // (ex.: =HYPERLINK(...)), então ganha um apóstrofo na frente. Números passam direto.
+            const cel = (v) => {
+                let t = String(v == null ? "" : v);
+                if (typeof v !== "number" && /^[=+\-@\t\r]/.test(t)) t = "'" + t;
+                return '"' + t.replace(/"/g, '""') + '"';
+            };
             return "\ufeff" + [CABECALHO].concat(linhas).map((l) => l.map(cel).join(";")).join("\r\n");
         }
 

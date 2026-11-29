@@ -30,6 +30,7 @@
 import { randomBytes } from "node:crypto";
 import { iniciarFirebase, verificarToken } from "./nexus.js";
 import { enviarPush, categoriasDesligadas } from "./_push.js";
+import { validarArquivo, tipoReal, maxBase64, MAX_BYTES_COMPROVANTE } from "./_arquivos.js";
 
 function texto(v, max) {
     return String(v || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -285,15 +286,19 @@ export default async function handler(req, res) {
             if (corpo.comprovante) {
                 if (pixSnap.data().comprovante === false) return res.status(400).json({ erro: "Este evento não aceita comprovante." });
                 const b64 = String(corpo.comprovante);
-                if (b64.length > 560000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) return res.status(400).json({ erro: "Comprovante inválido ou grande demais." });
+                if (b64.length > maxBase64(MAX_BYTES_COMPROVANTE) || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) return res.status(400).json({ erro: "Comprovante inválido ou grande demais." });
                 const bytes = Buffer.from(b64, "base64");
-                const ehJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-                const ehPdf = bytes.slice(0, 5).toString("latin1") === "%PDF-";
-                if (bytes.length > 420000 || !(ehJpeg || ehPdf)) {
+                if (bytes.length === 0 || bytes.length > MAX_BYTES_COMPROVANTE) {
                     return res.status(400).json({ erro: "Envie o comprovante como foto, print (imagem) ou PDF de até 400 KB." });
                 }
+                // o tipo vem do conteúdo, nunca do que o app disse; JPEG e PDF são conferidos por dentro
+                const tipo = tipoReal(bytes);
+                const conferido = tipo === "pdf" ? validarArquivo("pdf", bytes)
+                    : tipo === "jpeg" ? validarArquivo("jpeg", bytes)
+                    : { ok: false, erro: "Envie o comprovante como foto, print (imagem) ou PDF de até 400 KB." };
+                if (!conferido.ok) return res.status(400).json({ erro: conferido.erro });
                 comprovante = b64;
-                comprovanteTipo = ehPdf ? "pdf" : "jpeg";   // o tipo vem do conteúdo, nunca do que o app disse
+                comprovanteTipo = tipo;
             }
 
             await pixRef.collection("avisos").add({ nome: anonimo ? "" : nome, anonimo, valor: valor > 0 ? valor : 0, comprovante, comprovanteTipo, criadoEm: fb.FieldValue.serverTimestamp() });
@@ -390,6 +395,6 @@ export default async function handler(req, res) {
         return res.status(400).json({ erro: "Ação inválida." });
     } catch (erro) {
         console.error("LISTA: erro", erro.code || "", erro.message);
-        return res.status(500).json({ erro: "Não foi possível concluir.", detalhe: String(erro.code || erro.message || "").slice(0, 120) });
+        return res.status(500).json({ erro: "Não foi possível concluir." });
     }
 }

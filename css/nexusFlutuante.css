@@ -1,354 +1,95 @@
 /* ==========================================================
-   NEXUS FLUTUANTE (botão + painel de ajuda)
-   Todas as classes começam com "nxf-" para não misturar
-   com o CSS das páginas. Cores iguais às do resto do app.
+   css/escuro/nexusFlutuante.css  -  versao escura de css/nexusFlutuante.css
+   ----------------------------------------------------------
+   ARQUIVO GERADO. Cada cor clara daquela folha tem aqui a sua
+   versao escura, com o mesmo tom. So vale com o tema escuro
+   ligado (a classe tema-escuro no <html>).
+
+   Fica separado por tela de proposito: num arquivo so, a regra
+   de uma tela vazava para as outras.
+
+   Para corrigir uma cor pontual, escreva no fim de
+   css/temaEscuro.css - la manda mais que aqui.
    ========================================================== */
-
-.nxf-botao {
-    position: fixed;
-    /* acima da barra inferior (40px) e alinhado à coluna do app (430px) */
-    bottom: 58px;
-    right: max(16px, calc((50vw / var(--zoom, 1)) - 215px + 16px));
-    z-index: 15;
-    width: 58px;
-    height: 58px;
-    padding: 0;
-    border: none;
-    border-radius: 18px;
-    background: rgba(90, 50, 211, 0.75);
+html.tema-escuro .nxf-botao {
+    background: rgba(70, 42, 154, 0.75);
     box-shadow: 0 6px 18px rgba(77, 47, 184, .35);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform .15s ease;
 }
-
-.nxf-botao:active {
-    transform: scale(.94);
+html.tema-escuro .nxf-painel {
+    background: #2d2d58;
+    box-shadow: 0 -8px 30px rgba(9, 5, 18, 0.425);
+    color: #dddbe6;
 }
-
-.nxf-botao img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-}
-
-.nxf-botao[hidden],
-.nxf-fundo[hidden] {
-    display: none;
-}
-
-/* ---------- painel ---------- */
-
-.nxf-fundo {
-    position: fixed;
-    inset: 0;
-    z-index: 9000;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    background: rgba(41, 36, 61, .45);
-}
-
-.nxf-painel {
-    width: 100%;
-    max-width: 430px;
-    height: min(calc(78vh / var(--zoom, 1)), 640px); height: min(calc(78dvh / var(--zoom, 1)), 640px);
-    height: min(calc(78dvh / var(--zoom, 1)), 640px);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: #F4F4F8;
-    border-radius: 22px 22px 0 0;
-    box-shadow: 0 -8px 30px rgba(41, 36, 61, .25);
-    animation: nxf-subir .22s ease;
-    font-family: 'Poppins', Arial, sans-serif;
-    color: #29243D;
-}
-
-@keyframes nxf-subir {
-    from { transform: translateY(40px); opacity: 0; }
-    to   { transform: translateY(0);    opacity: 1; }
-}
-
-.nxf-topo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
+html.tema-escuro .nxf-topo {
     color: #fff;
-    background: linear-gradient(135deg, #5A32D3, #4D2FB8);
+    background: linear-gradient(135deg, #462a9a, #3d2984);
 }
-
-.nxf-topo img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-    padding: 3px;
+html.tema-escuro .nxf-topo img {
     background: rgba(255, 255, 255, .15);
-    border-radius: 13px;
 }
-
-.nxf-topo-texto {
-    flex: 1;
-    min-width: 0;
-}
-
-.nxf-topo-texto strong {
-    display: block;
-    font-size: 16px;
-    line-height: 1.2;
-}
-
-.nxf-topo-texto span {
-    font-size: 12px;
+html.tema-escuro .nxf-topo-texto span {
     color: #E7DFFF;
 }
-
-.nxf-fechar {
-    width: 38px;
-    height: 38px;
-    border: none;
-    border-radius: 12px;
+html.tema-escuro .nxf-fechar {
+    color: #e7e6ea;
+}
+html.tema-escuro .nxf-balao-nexus {
+    background: #302940;
+    border: 1px solid #3d325d;
+}
+html.tema-escuro .nxf-balao-usuario {
     color: #fff;
-    font-size: 18px;
-    background: rgba(255, 255, 255, .15);
-    cursor: pointer;
+    background: linear-gradient(135deg, #462a9a, #3d2984);
 }
-
-/* ---------- conversa ---------- */
-
-.nxf-conversa {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+html.tema-escuro .nxf-balao-erro {
+    color: #e5938a;
+    border-color: #5d3232;
 }
-
-.nxf-balao {
-    max-width: 86%;
-    padding: 10px 14px;
-    font-size: 14px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-    white-space: pre-line;
-}
-
-.nxf-balao-nexus {
-    align-self: flex-start;
-    background: #fff;
-    border: 1px solid #ECE9F5;
-    border-radius: 18px 18px 18px 4px;
-}
-
-.nxf-balao-usuario {
-    align-self: flex-end;
+html.tema-escuro .nxf-ir {
     color: #fff;
-    background: linear-gradient(135deg, #5A32D3, #4D2FB8);
-    border-radius: 18px 18px 4px 18px;
+    background: #462a9a;
 }
-
-.nxf-balao-erro {
-    color: #C0392B;
-    border-color: #F3B9B9;
+html.tema-escuro .nxf-sugestao {
+    color: #ae9ae9;
+    background: #302940;
 }
-
-.nxf-ir {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 14px;
+html.tema-escuro .nxf-digitando {
+    background: #302940;
+    border: 1px solid #3d325d;
+}
+html.tema-escuro .nxf-digitando span {
+    background: #5e3fe8;
+}
+html.tema-escuro .nxf-aviso {
+    color: #bbb7c3;
+}
+html.tema-escuro .nxf-campo {
+    border: 1px solid #3d325d;
+    background: #302940;
+    color: #dddbe6;
+}
+html.tema-escuro .nxf-enviar {
     color: #fff;
-    font-size: 14px;
-    font-weight: 600;
-    background: #5A32D3;
-    cursor: pointer;
+    background: #462a9a;
 }
-
-.nxf-sugestoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+html.tema-escuro .nxf-reportar-link {
+    color: #bbb7c3;
 }
-
-.nxf-sugestao {
-    padding: 8px 12px;
-    border: 1px solid #A491F9;
-    border-radius: 14px;
-    color: #5A32D3;
-    font-size: 13px;
-    background: #fff;
-    cursor: pointer;
+html.tema-escuro .nxf-reportar-texto {
+    color: #bbb7c3;
 }
-
-.nxf-digitando {
-    align-self: flex-start;
-    display: flex;
-    gap: 5px;
-    padding: 14px 16px;
-    background: #fff;
-    border: 1px solid #ECE9F5;
-    border-radius: 18px 18px 18px 4px;
+html.tema-escuro .nxf-reportar-motivo {
+    border: 1px solid #3d325d;
+    color: #ae9ae9;
+    background: #302940;
 }
-
-.nxf-digitando span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #A491F9;
-    animation: nxf-pulsar 1s infinite ease-in-out;
-}
-
-.nxf-digitando span:nth-child(2) { animation-delay: .15s; }
-.nxf-digitando span:nth-child(3) { animation-delay: .3s; }
-
-@keyframes nxf-pulsar {
-    0%, 80%, 100% { transform: scale(.6); opacity: .5; }
-    40%           { transform: scale(1);  opacity: 1; }
-}
-
-/* ---------- rodapé ---------- */
-
-.nxf-aviso {
-    padding: 4px 14px 0;
-    font-size: 11px;
-    text-align: center;
-    color: #858095;
-}
-
-.nxf-form {
-    display: flex;
-    gap: 8px;
-    padding: 8px 12px 12px;
-}
-
-.nxf-campo {
-    flex: 1;
-    min-width: 0;
-    padding: 12px 14px;
-    border: 1px solid #ECE9F5;
-    border-radius: 14px;
-    font-size: 16px; /* 16px evita o zoom automático no iPhone */
-    font-family: inherit;
-    background: #fff;
-    color: #29243D;
-}
-
-.nxf-enviar {
-    width: 46px;
-    border: none;
-    border-radius: 14px;
-    color: #fff;
-    font-size: 17px;
-    background: #5A32D3;
-    cursor: pointer;
-}
-
-.nxf-enviar:disabled {
-    opacity: .5;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .nxf-painel { animation: none; }
-    .nxf-digitando span { animation: none; }
-}
-
-/* ---------- reportar resposta (também usado em nexus.html) ---------- */
-
-.nxf-reportar {
-    align-self: flex-start;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: -4px;
-    font-family: 'Poppins', Arial, sans-serif;
-}
-
-.nxf-reportar-link {
-    padding: 2px 4px;
-    border: none;
-    font-size: 11px;
-    color: #858095;
-    background: none;
-    text-decoration: underline;
-    cursor: pointer;
-}
-
-.nxf-reportar-texto {
-    font-size: 11px;
-    color: #858095;
-}
-
-.nxf-reportar-motivo {
-    padding: 4px 10px;
-    border: 1px solid #ECE9F5;
-    border-radius: 12px;
-    font-size: 11px;
-    color: #5A32D3;
-    background: #fff;
-    cursor: pointer;
-}
-/* Efeito Neon no botão flutuante do Nexus */
-.nxf-botao {
+html.tema-escuro .nxf-botao {
     border: 2px solid #A491F9 !important;
-    box-shadow:
-        0 0 8px #A491F9,
-        0 0 18px rgba(164, 145, 249, .8),
-        0 0 32px rgba(90, 50, 211, .7),
-        0 0 50px rgba(90, 50, 211, .4) !important;
-
-    animation: nexus-neon 2s ease-in-out infinite alternate;
-    transition: transform .3s ease, box-shadow .3s ease;
+    box-shadow: 0 0 8px #A491F9, 0 0 18px rgba(164, 145, 249, .8), 0 0 32px rgba(90, 50, 211, .7), 0 0 50px rgba(90, 50, 211, .4) !important;
 }
-
-.nxf-botao img {
-    filter:
-        drop-shadow(0 0 4px #FFFFFF)
-        drop-shadow(0 0 8px #A491F9);
+html.tema-escuro .nxf-botao img {
+    filter: drop-shadow(0 0 4px #FFFFFF) drop-shadow(0 0 8px #A491F9);
 }
-
-.nxf-botao:hover {
-    transform: scale(1.08);
-    box-shadow:
-        0 0 12px #FFFFFF,
-        0 0 24px #A491F9,
-        0 0 45px #5A32D3,
-        0 0 65px rgba(90, 50, 211, .8) !important;
-}
-
-@keyframes nexus-neon {
-    from {
-        box-shadow:
-            0 0 6px #A491F9,
-            0 0 14px rgba(164, 145, 249, .6),
-            0 0 25px rgba(90, 50, 211, .4);
-    }
-
-    to {
-        box-shadow:
-            0 0 12px #A491F9,
-            0 0 25px rgba(164, 145, 249, .9),
-            0 0 40px rgba(90, 50, 211, .7);
-    }
-}
-
-/* botão arrastável: o dedo move o botão em vez de rolar a página */
-.nxf-botao {
-    touch-action: none;
-    -webkit-user-select: none;
-    user-select: none;
-}
-
-.nxf-botao.arrastando {
-    cursor: grabbing;
-    transition: none !important;
-    transform: scale(1.06);
+html.tema-escuro .nxf-botao:hover {
+    box-shadow: 0 0 12px #FFFFFF, 0 0 24px #A491F9, 0 0 45px #5A32D3, 0 0 65px rgba(90, 50, 211, .8) !important;
 }

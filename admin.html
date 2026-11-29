@@ -90,6 +90,7 @@
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+    import { limiteLogin, mostrarEspera, TEXTO_BLOQUEIO_FIREBASE } from "./js/limiteLogin.js";
 
     // FIREBASE_CONFIG vem do arquivo js/config.js
     const app  = initializeApp(FIREBASE_CONFIG);
@@ -117,6 +118,12 @@ formulario.addEventListener(
         const senha =
             document.getElementById("senha").value;
 
+        // limite: 5 tentativas por minuto (ver js/limiteLogin.js)
+        if (limiteLogin.segundosDeEspera() > 0) {
+            mostrarEspera(mensagem);
+            return;
+        }
+        limiteLogin.registrar();
 
         try {
 
@@ -190,6 +197,12 @@ formulario.addEventListener(
 
                 mensagem.textContent =
                     "Esta conta foi desativada.";
+
+            }
+
+            else if (erro.code === "auth/too-many-requests") {
+
+                mensagem.textContent = TEXTO_BLOQUEIO_FIREBASE;
 
             }
 

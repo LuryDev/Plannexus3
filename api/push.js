@@ -57,7 +57,12 @@ export default async function handler(req, res) {
         return res.status(401).json({ erro: "Sessão inválida." });
     }
 
-    const corpo = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    let corpo;
+    try {
+        corpo = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    } catch (e) {
+        return res.status(400).json({ erro: "Pedido inválido." });
+    }
 
     try {
         if (corpo.tipo === "colaboracao") {
@@ -179,7 +184,7 @@ export default async function handler(req, res) {
             }
 
             // aceitou
-            if (convite.status !== "aceito" || !usuario.email ||
+            if (convite.status !== "aceito" || !usuario.email || !usuario.emailVerificado ||
                 String(convite.emailConvidado).toLowerCase() !== usuario.email.toLowerCase()) {
                 return res.status(403).json({ erro: "Sem permissão." });
             }
@@ -200,6 +205,6 @@ export default async function handler(req, res) {
         return res.status(400).json({ erro: "Tipo inválido." });
     } catch (erro) {
         console.error("PUSH: erro", erro.code || "", erro.message);
-        return res.status(500).json({ erro: "Não foi possível enviar.", detalhe: String(erro.code || erro.message || "").slice(0, 120) });
+        return res.status(500).json({ erro: "Não foi possível enviar." });
     }
 }
