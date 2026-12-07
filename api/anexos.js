@@ -14,7 +14,6 @@
 // ==========================================================
 
 import { iniciarFirebase, verificarToken } from "./nexus.js";
-import { limitesDoUsuario } from "./_plano.js";
 import { validarArquivo, maxBase64, MAX_BYTES_DOCUMENTO } from "./_arquivos.js";
 
 const MAX_BYTES = MAX_BYTES_DOCUMENTO;   // 2 MB por arquivo
@@ -134,16 +133,8 @@ export default async function handler(req, res) {
             const nome = nomeLimpo(corpo.nome);
             const ext = extensaoDe(nome);
             if (!EXTENSOES.includes(ext)) return res.status(400).json({ erro: "Envie um arquivo PDF, Word (.doc/.docx) ou Excel (.xls/.xlsx)." });
-            // o limite segue o plano do DONO do evento (quem paga é o organizador)
-            const plano = await limitesDoUsuario(fb.db, perm.evento.usuarioId);
-            const maxArquivos = Math.min(MAX_ARQUIVOS, plano.anexosPorEvento);
-            if (todos.length >= maxArquivos) {
-                return res.status(400).json({
-                    limite: "anexos",
-                    erro: plano.tipo === "gratis"
-                        ? "O plano gratuito permite " + maxArquivos + " arquivos por evento. Apague um para enviar outro (os planos pagos permitem " + MAX_ARQUIVOS + ")."
-                        : "Limite de " + maxArquivos + " arquivos por evento."
-                });
+            if (todos.length >= MAX_ARQUIVOS) {
+                return res.status(400).json({ erro: "Limite de " + MAX_ARQUIVOS + " arquivos por evento. Apague um para enviar outro." });
             }
             const base64 = String(corpo.base64 || "").replace(/^data:[^,]*,/, "");
             // tamanho primeiro, antes de qualquer conferência ou decodificação

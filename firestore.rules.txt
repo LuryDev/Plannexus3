@@ -50,8 +50,16 @@ match /feedbacks/{feedbackId} {
         exists(/databases/$(database)/documents/eventos/$(eventoId)/membros/$(uid));
     }
 
+    // ADMIN: reconhecido pelo UID da conta, e não mais só pelo e-mail.
+    // Antes bastava o login ter o e-mail admin@plannexus.com; como esse e-mail nunca é
+    // verificado, se a conta do admin fosse apagada, qualquer pessoa podia criar outra
+    // conta com o mesmo e-mail e virar admin. O UID não se repete nunca.
+    //
+    // >>> ANTES DE PUBLICAR: troque COLE_AQUI_O_UID_DO_ADMIN pelo UID da conta admin
+    //     (Console do Firebase > Authentication > Usuários > coluna "UID do usuário").
+    //     Se esquecer, as telas de admin param de ler os dados (falha fechada: ninguém vira admin).
     function ehAdmin() {
-      return logado() && request.auth.token.email == "admin@plannexus.com";
+      return logado() && request.auth.uid == "COLE_AQUI_O_UID_DO_ADMIN";
     }
 
     function donoDoEvento(eventoId) {

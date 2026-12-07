@@ -58,7 +58,7 @@
             <label for="confirmarSenha">Confirmar senha</label>
             <div class="campo"><input type="password" id="confirmarSenha" placeholder="Repita a senha" autocomplete="new-password" required></div>
 
-            <label class="concordo" for="concordo"><input type="checkbox" id="concordo"><span>Li e concordo com as <a href="privacidade.html" target="_blank" rel="noopener">políticas de privacidade</a></span></label>
+            <label class="concordo" for="concordo"><input type="checkbox" id="concordo"><span>Li e concordo com os <a href="termos.html" target="_blank" rel="noopener">termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a></span></label>
 
             <button type="submit" id="enter" class="pri">Criar conta</button>
         </form>
@@ -126,7 +126,7 @@ formulario.addEventListener("submit", async function(event) {
 
     if (!document.getElementById("concordo").checked) {
 
-        mensagem.textContent = "Marque a caixa para confirmar que leu e concorda com as políticas de privacidade.";
+        mensagem.textContent = "Marque a caixa para confirmar que leu e concorda com os termos de uso e a política de privacidade.";
 
         return;
 

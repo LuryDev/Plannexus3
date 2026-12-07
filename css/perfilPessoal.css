@@ -44,7 +44,6 @@ a { text-decoration: none; }
 }
 #nome { margin: 14px 0 2px; font-size: 22px; font-weight: 700; color: #34206f; overflow-wrap: anywhere; }
 #email { margin: 0 0 10px; font-size: 13px; color: #77738a; overflow-wrap: anywhere; }
-.selo { padding: 5px 12px; border-radius: 999px; background: #efeaff; color: #3b2a8f; font-size: 12px; font-weight: 700; }
 
 .botao {
     width: 100%; min-height: 46px; margin-top: 12px; border: 0; border-radius: 13px;
@@ -55,14 +54,6 @@ a { text-decoration: none; }
 .botao.claro { color: #5A32D3; background: #f0ecff; }
 .botao.forte { color: #fff; background: linear-gradient(135deg, #a491f9, #4d2fb8); box-shadow: 0 7px 16px rgba(90,50,211,.2); min-height: 48px; border-radius: 14px; }
 
-/* uso do plano */
-.uso-topo { display: flex; justify-content: space-between; align-items: center; }
-.uso-topo h3 { font-size: 16px; }
-.uso-topo a { font-size: 13px; font-weight: 600; color: #5A32D3; }
-.uso-linha { display: flex; justify-content: space-between; font-size: 13px; margin-top: 14px; }
-.barra { height: 10px; border-radius: 999px; background: #eee9ff; margin-top: 6px; overflow: hidden; }
-.barra i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #a491f9, #5A32D3); transition: width .3s; }
-.barra.cheia i { background: #d9822b; }
 .nota { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #6b6585; }
 
 /* lista de atalhos */

@@ -63,7 +63,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
         import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
-        import { ofertaDePlanos } from "./js/planoPopup.js";
 
         const app = initializeApp(FIREBASE_CONFIG);
         const auth = getAuth(app);
@@ -87,11 +86,7 @@
                 body: JSON.stringify(corpo)
             });
             const d = await r.json().catch(() => ({}));
-            if (!r.ok) {
-                const falha = new Error(d.erro || "Erro " + r.status);
-                falha.limite = d.limite;          // "anexos" quando o plano não permite mais arquivos
-                throw falha;
-            }
+            if (!r.ok) throw new Error(d.erro || "Erro " + r.status);
             return d;
         }
 
@@ -178,8 +173,6 @@
                     await carregar();
                 } catch (err) {
                     msgEl.textContent = err.message;
-                    // bateu no limite de arquivos do plano: oferece os planos
-                    if (err.limite === "anexos") ofertaDePlanos("anexos", { recado: "Este evento ficou sem espaço. Apagar um arquivo antigo já resolve." });
                 }
             };
             leitor.onerror = () => { msgEl.textContent = "Não foi possível ler o arquivo."; };

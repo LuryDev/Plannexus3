@@ -269,3 +269,45 @@ Testado com Firestore simulado; ainda não testado no Firebase real.
   . Os avisinhos curtos (os que aparecem dentro das 24 horas de silencio) foram reescritos no mesmo tom.
   . Ao abrir, o foco vai para o modal inteiro e nao mais para o botao, que ficava com uma borda preta de "ja clicado".
 - Precisa de git push. Nenhuma mudanca em api/ desta vez.
+
+38) SEM PLANOS NEM ASSINATURA, POR ENQUANTO (itens 33, 35, 36 e a compra pela Google Play desfeitos)
+- APAGADOS: planos.html, css/planos.css, js/planos.js, js/planoPopup.js, js/compra.js, api/_plano.js, api/_compra.js,
+  api/compra.js, tests/compra.test.mjs, tests/compraApp.test.mjs e LEIA-ME-compras.txt.
+- O APP VOLTOU A SER TODO LIVRE:
+  . eventos: sem limite de eventos ativos (criarEvento.html e nexus.html nao conferem mais nada antes de criar);
+  . Nexus: saiu o contador do MES (api/nexus.js). Continua o limite POR DIA que ja existia antes dos planos - ele protege a cota do Gemini, nao e assinatura;
+  . arquivos: volta a ser 10 por evento para todo mundo (o mesmo limite tecnico de antes, em api/anexos.js);
+  . sem botao Nexus+ no topo da tela inicial, sem pop-up de oferta e sem tela de planos.
+- Perfil: sairam o selo "Plano Gratuito", o cartao "Seu uso do plano" e o atalho "Planos e limites".
+- vercel.json: Permissions-Policy voltou para payment=() (o pagamento pelo navegador so existia para a compra).
+- firestore.rules.txt: a regra que impede o usuario de gravar plano/planoAte no proprio perfil ficou. Nao atrapalha nada e ja deixa a porta fechada se um dia os planos voltarem.
+- Na Vercel, a variavel GOOGLE_PLAY_SERVICE_ACCOUNT (se voce chegou a criar) pode ser apagada.
+- privacidade.html: corrigido "os comprovantes e comprovantes" (palavra repetida).
+- Precisa de git push (api/ mudou). No git, use "git add -A" para os arquivos apagados sumirem do repositorio tambem.
+
+39) POLITICA DE PRIVACIDADE ATUALIZADA (privacidade.html, data: 6 de dezembro de 2026)
+- Diz que o app e GRATUITO: sem planos, assinaturas ou compras, e sem dado de cartao ou conta bancaria.
+- Documentos: corrigido para "PDF, Word e Excel" (o servidor nunca aceitou imagem como anexo).
+- Pix: o comprovante e foto/print reduzido no aparelho, so dono e colaboradores veem, e o organizador pode desligar.
+  Novo item: ao desligar, a chave some do link na hora, mas a chave e os avisos ficam guardados ate pedido de remocao ou exclusao da conta.
+- "Nao coletamos fotos ou arquivos do seu aparelho" contradizia o comprovante e os anexos: agora diz que o app nao
+  acessa galeria/arquivos por conta propria e so recebe o que a pessoa escolhe enviar.
+- Com quem compartilha: novo item "Quem tem o link da lista de presentes" (ve a chave e o nome de quem recebe, nao ve quem escolheu nem quem contribuiu).
+- Tudo isso bate com o formulario de Seguranca dos dados da Play Console (financeiras, fotos, arquivos, token de notificacao).
+
+40) SEGURANCA E LGPD (checklist de 40 itens: os que dependiam de codigo)
+- package.json: nodemailer ^7 -> ^10.6.4. O 7 tinha 1 vulnerabilidade ALTA (11 alertas, incluindo injecao de comando SMTP).
+  O uso em api/_email.js nao mudou (createTransport + sendMail continuam iguais). npm audit agora: 0 vulnerabilidades.
+- firestore.rules.txt: o ADMIN passa a ser reconhecido pelo UID, nao pelo e-mail. Antes bastava logar com admin@plannexus.com;
+  esse e-mail nunca e verificado, entao se a conta fosse apagada qualquer um podia recriar e virar admin.
+  >>> ANTES DE PUBLICAR AS REGRAS: troque COLE_AQUI_O_UID_DO_ADMIN pelo UID da conta (Firebase > Authentication > Usuarios).
+- api/lembretes.js (a rotina diaria que ja existe): agora tambem apaga a chave Pix, os avisos e os comprovantes de eventos
+  que foram apagados (pixEventos/{id} sem eventos/{id}). Antes isso ficava guardado para sempre.
+- privacidade.html: nova secao 3 "Bases legais (LGPD)" (servico, consentimento, legitimo interesse, obrigacao legal);
+  paragrafo de cookies/armazenamento local (o app nao usa cookie de rastreamento); prazo do Pix (apagado em ate 1 dia
+  depois do evento); link para os Termos. As secoes seguintes foram renumeradas (o link #exclusao continua valendo).
+- termos.html NOVO (Termos de Uso): app gratuito, conta e idade minima, conteudo do usuario, usos proibidos, Pix
+  (o app so exibe a chave), Nexus/IA, disponibilidade, responsabilidade (sem afastar o CDC), licencas de terceiros
+  (Firebase, Font Awesome, Chart.js, Google Fonts), mudancas, lei brasileira e contato.
+  Ligado em: caixa de aceite do cadastro, aviso do login (vale para quem entra com Google), Perfil e Politica de Privacidade.
+- Precisa de git push (api/ e package.json mudaram) e de publicar as regras no console do Firebase (com o UID).

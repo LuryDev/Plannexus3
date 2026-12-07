@@ -165,5 +165,28 @@ export default async function handler(req, res) {
         }
     }
 
-    return res.status(200).json({ ok: true, eventos: eventos.size, criados, pushes });
+    // limpeza: Pix de eventos que já foram apagados (chave, avisos e comprovantes)
+    let pixApagados = 0;
+    try {
+        pixApagados = await limparPixOrfao(fb);
+    } catch (erro) {
+        console.error("LEMBRETES: falha ao limpar Pix de eventos apagados", erro.message);
+    }
+
+    return res.status(200).json({ ok: true, eventos: eventos.size, criados, pushes, pixApagados });
+}
+
+// O evento é apagado direto pelo app, que não tem acesso a pixEventos (só o servidor tem).
+// Então, uma vez por dia, apagamos aqui a chave Pix, os avisos e os comprovantes de todo
+// evento que não existe mais. A política de privacidade promete isso ("em até 1 dia").
+async function limparPixOrfao(fb) {
+    const pix = await fb.db.collection("pixEventos").select().limit(1000).get();
+    let apagados = 0;
+    for (const doc of pix.docs) {
+        const evento = await fb.db.collection("eventos").doc(doc.id).get();
+        if (evento.exists) continue;
+        await fb.db.recursiveDelete(doc.ref);       // apaga o documento e a subcoleção "avisos"
+        apagados++;
+    }
+    return apagados;
 }
