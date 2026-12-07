@@ -56,6 +56,15 @@ label { display: block; font-size: 13px; font-weight: 600; color: #2b2250; margi
 .google svg { width: 18px; height: 18px; }
 
 #mensagem { min-height: 20px; margin: 14px 0 0; font-size: 13px; line-height: 1.4; text-align: center; color: #c03535; }
+#mensagem.ok { color: #1c7a43; }
+
+/* "Esqueci minha senha", alinhado à direita, logo abaixo da senha */
+.esqueci { display: block; margin: 8px 0 0 auto; padding: 8px 2px; min-height: 36px; border: none; background: none; color: #5A32D3; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.esqueci:hover { text-decoration: underline; }
+.esqueci:disabled { color: #a9a2c4; cursor: default; text-decoration: none; }
+html.tema-escuro .esqueci { color: #b9a4f6; }
+html.tema-escuro .esqueci:disabled { color: #6f6893; }
+html.tema-escuro #mensagem.ok { color: #7fd8a4; }
 
 /* PC e tablet: painel central, como o resto do app */
 @media (min-width: 520px) {

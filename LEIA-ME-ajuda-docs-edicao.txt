@@ -311,3 +311,13 @@ Testado com Firestore simulado; ainda não testado no Firebase real.
   (Firebase, Font Awesome, Chart.js, Google Fonts), mudancas, lei brasileira e contato.
   Ligado em: caixa de aceite do cadastro, aviso do login (vale para quem entra com Google), Perfil e Politica de Privacidade.
 - Precisa de git push (api/ e package.json mudaram) e de publicar as regras no console do Firebase (com o UID).
+
+41) ESQUECI MINHA SENHA (login.html, css/autenticacao.css)
+- Botao "Esqueci minha senha" logo abaixo do campo de senha. Usa o e-mail digitado no campo de cima; se estiver vazio,
+  pede para digitar e coloca o cursor la.
+- O Firebase manda o e-mail com o link (em portugues). Pelo link a pessoa cria a senha nova e volta para o login.
+- A mensagem e a MESMA exista ou nao conta com aquele e-mail (assim ninguem usa a tela para descobrir quem tem cadastro).
+- Depois de enviar, o botao espera 60 segundos para reenviar.
+- Funciona tambem para quem so entrava com o Google: o link cria uma senha para essa conta.
+- O texto do e-mail que o Firebase manda pode ser editado em: Firebase > Authentication > Modelos > Redefinicao de senha
+  (troque o nome do remetente para "Plannexus" e o idioma para portugues).

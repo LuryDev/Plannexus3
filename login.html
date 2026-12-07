@@ -52,6 +52,8 @@
             <label for="senha">Senha</label>
             <div class="campo"><input type="password" id="senha" class="com-botao" placeholder="Sua senha" autocomplete="current-password" required><button type="button" class="ver" data-v="senha">Mostrar</button></div>
 
+            <button type="button" id="esqueciSenha" class="esqueci">Esqueci minha senha</button>
+
             <button type="submit" id="enter" class="pri">Entrar</button>
         </form>
 
@@ -71,7 +73,7 @@
 <script type="module">
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
-    import { initializeAuth, browserLocalPersistence, indexedDBLocalPersistence, browserPopupRedirectResolver, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+    import { initializeAuth, browserLocalPersistence, indexedDBLocalPersistence, browserPopupRedirectResolver, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
     import { limiteLogin, mostrarEspera, TEXTO_BLOQUEIO_FIREBASE } from "./js/limiteLogin.js";
 
@@ -195,6 +197,57 @@ formulario.addEventListener("submit", async function(event) {
 
     }
 
+});
+
+// ---------- esqueci minha senha ----------
+// Usa o e-mail digitado no campo acima. O Firebase manda um link para criar uma senha nova.
+// A mensagem é a mesma exista ou não uma conta com esse e-mail: assim ninguém usa esta tela
+// para descobrir quem tem cadastro.
+const botaoEsqueci = document.getElementById("esqueciSenha");
+
+botaoEsqueci.addEventListener("click", async () => {
+    const campoEmail = document.getElementById("email");
+    const email = campoEmail.value.trim();
+    mensagem.classList.remove("ok");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        mensagem.textContent = "Digite seu e-mail no campo acima e toque de novo em \"Esqueci minha senha\".";
+        campoEmail.focus();
+        return;
+    }
+
+    botaoEsqueci.disabled = true;
+    botaoEsqueci.textContent = "Enviando...";
+    try {
+        auth.languageCode = "pt-BR";      // o e-mail do Firebase chega em português
+        await sendPasswordResetEmail(auth, email, { url: location.origin + "/login.html" });
+        mensagem.classList.add("ok");
+        mensagem.textContent = "Se existir uma conta com " + email + ", enviamos um link para criar uma senha nova. Confira também a caixa de spam.";
+        // evita vários pedidos seguidos
+        let falta = 60;
+        botaoEsqueci.textContent = "Reenviar em " + falta + " s";
+        const relogio = setInterval(() => {
+            falta--;
+            if (falta > 0) { botaoEsqueci.textContent = "Reenviar em " + falta + " s"; return; }
+            clearInterval(relogio);
+            botaoEsqueci.disabled = false;
+            botaoEsqueci.textContent = "Esqueci minha senha";
+        }, 1000);
+        return;
+    } catch (erro) {
+        console.error(erro);
+        if (erro.code === "auth/invalid-email" || erro.code === "auth/missing-email") {
+            mensagem.textContent = "Digite um e-mail válido.";
+        } else if (erro.code === "auth/too-many-requests") {
+            mensagem.textContent = "Muitos pedidos seguidos. Espere alguns minutos e tente de novo.";
+        } else if (erro.code === "auth/network-request-failed") {
+            mensagem.textContent = "Sem conexão com a internet. Confira e tente de novo.";
+        } else {
+            mensagem.textContent = "Não foi possível enviar o link agora. Tente de novo daqui a pouco.";
+        }
+    }
+    botaoEsqueci.disabled = false;
+    botaoEsqueci.textContent = "Esqueci minha senha";
 });
 
 document.getElementById("googleLogin").addEventListener("click", async () => {
