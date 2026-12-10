@@ -364,3 +364,6 @@ Testado com Firestore simulado; ainda não testado no Firebase real.
   foram gerados de novo pelo gerar_tema_escuro.py, ja incluindo as classes novas do Natal (selo "Novo", modelo da lista).
 - Testado: tema escuro, letra grande/maior, alto contraste e menos movimento mudam na hora, ficam salvos e valem em outras telas.
 - Ao publicar, suba a pasta css/ INTEIRA (com css/escuro/ como subpasta). Veja LEIA-ME-publicar.txt.
+- CORRECAO do item 43: o css/acessibilidade.css que voltou era de uma versao antiga e ainda tinha o tema escuro por INVERSAO (filter: invert),
+  que fazia o efeito de negativo. Esse trecho foi removido. O tema escuro agora e so troca de cores (css/temaEscuro.css + css/escuro/),
+  sem nenhum filtro. Conferido em inicio, preferencias e criar evento: roxo continua roxo, fotos e mascote normais.
