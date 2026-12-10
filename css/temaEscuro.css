@@ -1,0 +1,78 @@
+/* ==========================================================
+   css/temaEscuro.css  -  BASE do tema escuro (sem filtro de inversao)
+   ----------------------------------------------------------
+   O tema escuro do app tem duas partes:
+
+   1) ESTE arquivo, que toda pagina carrega: o fundo da pagina, os
+      campos, as cores guardadas em variaveis e os AJUSTES FINAIS
+      (no fim do arquivo).
+   2) css/escuro/<nome>.css, um para cada folha de estilo: a versao
+      escura das cores daquela tela. Cada pagina carrega so os seus.
+      Esses sao GERADOS; estes dois blocos aqui sao escritos a mao.
+
+   Nada e invertido: cada cor clara virou uma escura com o mesmo tom,
+   entao o roxo continua roxo e as fotos ficam naturais.
+
+   PARA CORRIGIR UMA COR: escreva no fim deste arquivo, em AJUSTES
+   FINAIS. As regras de la usam a classe repetida (.tema-escuro.tema-escuro)
+   de proposito, para mandarem mais que as folhas geradas, qualquer que
+   seja a ordem em que a pagina carregue os arquivos.
+   ========================================================== */
+
+html.tema-escuro {
+    color-scheme: dark;                      /* deixa campos, menus e barra de rolagem escuros */
+    background: #16132a;
+}
+html.tema-escuro body { background: #16132a; color: #e7e4f2; }
+html.tema-escuro img,
+html.tema-escuro video,
+html.tema-escuro iframe,
+html.tema-escuro picture { filter: none; }   /* fotos continuam normais */
+html.tema-escuro .reinverter { filter: none; }
+html.tema-escuro ::placeholder { color: #8e86a8; }
+html.tema-escuro hr { border-color: #2e2748; }
+
+/* VERSAO CLARA DAS CORES GUARDADAS EM VARIAVEIS, so para texto.
+   Ex.: --roxo continua roxo (serve de fundo de botao), mas --roxo-txt e o roxo
+   clarinho que da para ler em cima do escuro. */
+html.tema-escuro {
+    --branco-txt: #e7e6ea;
+    --cinza-txt: #c0bdc8;
+    --purple-txt: #ae9ae9;
+    --purple-dark-txt: #ad9ee6;
+    --roxo-txt: #ae9ae9;
+    --roxo-escuro-txt: #ad9ee6;
+    --roxo-hover-txt: #ae9ee5;
+    --text-dark-txt: #eaeaea;
+    --text-gray-txt: #c5c5c5;
+    --text-light-txt: #b7b7b7;
+    --texto-txt: #dddbe6;
+    --white-txt: #e7e6ea;
+}
+
+
+/* ==========================================================
+   AJUSTES FINAIS - escritos a mao.
+   A classe repetida (.tema-escuro.tema-escuro) e de proposito: e o que
+   faz estas regras mandarem mais que as folhas geradas de css/escuro/.
+   E aqui que se corrige uma cor pontual do tema escuro.
+   ========================================================== */
+
+/* um fundo so para a pagina inteira, em todas as telas */
+html.tema-escuro.tema-escuro,
+html.tema-escuro.tema-escuro body { background-color: #15122a; }
+html.tema-escuro.tema-escuro body { background-image: none; }
+
+/* campos sem cor propria acompanham a caixa onde estao, em vez do cinza do navegador */
+html.tema-escuro.tema-escuro input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.tema-escuro.tema-escuro textarea,
+html.tema-escuro.tema-escuro select { background-color: transparent; color: #e7e4f2; }
+
+/* caixas de dialogo e menus do navegador */
+html.tema-escuro.tema-escuro dialog { background: #1e1a35; color: #e7e4f2; border-color: #352d55; }
+
+/* Seletor "Entrar / Criar conta" (login e cadastro): no claro a trilha e lilas e
+   a aba escolhida e branca, ou seja, mais clara. No escuro isso se inverte
+   sozinho, entao a aba escolhida e empurrada para cima de novo. */
+html.tema-escuro.tema-escuro .abas { background: #221d3a; }
+html.tema-escuro.tema-escuro .abas a.on { background: #352c57; color: #cdbcff; }

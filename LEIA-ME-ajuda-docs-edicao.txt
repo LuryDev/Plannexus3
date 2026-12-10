@@ -355,3 +355,12 @@ Testado com Firestore simulado; ainda não testado no Firebase real.
   fotos/nexus-gorro.png agora tem o MESMO enquadramento do mascote (698x698), entao o Nexus fica do mesmo tamanho e no mesmo lugar de sempre
   (antes ficava maior/esticado). Nos banners, em telas pequenas e medias o Nexus desce um pouco (propriedade "translate") para o gorro nao ser cortado.
   O botao do banner 2 ficou menor para nao encostar no Nexus.
+
+43) PREFERENCIAS QUE NAO FUNCIONAVAM (css/acessibilidade.css, css/responsivo.css, css/temaEscuro.css, css/escuro/)
+- Causa: o projeto estava sem 4 coisas que TODAS as paginas carregam: css/acessibilidade.css (tamanho da letra, alto contraste,
+  menos movimento), css/responsivo.css, css/temaEscuro.css e a pasta css/escuro/ (tema escuro). Sem elas o js/preferencias.js
+  ligava as classes no <html>, mas nenhuma regra respondia a elas.
+- Correcao: acessibilidade.css e responsivo.css voltaram (copia do zip anterior); temaEscuro.css e css/escuro/ (33 arquivos)
+  foram gerados de novo pelo gerar_tema_escuro.py, ja incluindo as classes novas do Natal (selo "Novo", modelo da lista).
+- Testado: tema escuro, letra grande/maior, alto contraste e menos movimento mudam na hora, ficam salvos e valem em outras telas.
+- Ao publicar, suba a pasta css/ INTEIRA (com css/escuro/ como subpasta). Veja LEIA-ME-publicar.txt.
