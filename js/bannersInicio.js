@@ -106,12 +106,15 @@ var BANNERS_INTERVALO_MS = 5000;   // tempo de cada banner (5 segundos)
             ".banner-ctrl .prox:active{transform:scale(.92)}" +
             "@media (max-width:768px){.banner-ctrl{top:8px;bottom:auto;right:8px;gap:5px;padding:3px 4px 3px 8px}.banner-ctrl .pt{width:6px;height:6px}.banner-ctrl .pt.on{width:14px}.banner-ctrl .prox{width:24px;height:24px;font-size:18px}}";
         if (NEXUS_DOS_BANNERS) {
-            // mesmo tamanho e posição do Nexus de sempre; só troca a imagem. O max-height impede o gorro de ser cortado em cima nas telas médias
-            estilo.textContent += ".banner.banner-extra::after{background-image:url(\"" + NEXUS_DOS_BANNERS + "\");background-position:right bottom;background-size:contain;max-height:93%}";
+            // só troca a imagem: fotos/nexus-gorro.png tem o mesmo enquadramento (698x698) do mascote, então tamanho e posição ficam iguais
+            // "translate" (propriedade própria, não mexe na animação de flutuar) desce um pouco o Nexus para o gorro não ser cortado em cima
+            estilo.textContent += ".banner.banner-extra::after{background-image:url(\"" + NEXUS_DOS_BANNERS + "\");translate:0 6%}" +
+                "@media (min-width:481px) and (max-width:1023px){.banner.banner-extra::after{translate:0 10%}}" +
+                "@media (min-width:1024px){.banner.banner-extra::after{translate:none}}";
         }
         estilo.textContent +=
-            ".banner-cta{position:absolute;z-index:6;left:21%;bottom:11%;display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;" +
-                "background:linear-gradient(180deg,#f7e2a0,#e0aa3a);color:#6e0818;font:800 11.5px/1 Poppins,Arial,sans-serif;white-space:nowrap;text-decoration:none;" +
+            ".banner-cta{position:absolute;z-index:6;left:20%;bottom:11%;display:flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:999px;" +
+                "background:linear-gradient(180deg,#f7e2a0,#e0aa3a);color:#6e0818;font:800 10px/1 Poppins,Arial,sans-serif;white-space:nowrap;text-decoration:none;" +
                 "box-shadow:0 6px 12px rgba(40,0,0,.35)}" +
             ".banner-cta span{font-size:1.3em;line-height:1}" +
             ".banner-cta:active{transform:scale(.96)}" +

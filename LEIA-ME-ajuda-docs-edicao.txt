@@ -351,3 +351,7 @@ Testado com Firestore simulado; ainda não testado no Firebase real.
 - Testado (navegador simulado): carrossel em 390/768/1366/1920 px, botao do banner, preenchimento e desfazer do Natal, selo.
   Nao testado com o Firebase de verdade (sem acesso daqui): crie um evento de Natal no app e abra a lista de presentes e o convite.
 - VERSAO_MINIMA_APP (js/config.js) passou de 7 para 8: o AAB novo precisa sair com versionCode 8 e Start URL /?app=8.
+- AJUSTE DO GORRO: o gorro foi refeito, menor e mais natural (barra felpuda, ponta caindo para o lado, sombra na cabeca).
+  fotos/nexus-gorro.png agora tem o MESMO enquadramento do mascote (698x698), entao o Nexus fica do mesmo tamanho e no mesmo lugar de sempre
+  (antes ficava maior/esticado). Nos banners, em telas pequenas e medias o Nexus desce um pouco (propriedade "translate") para o gorro nao ser cortado.
+  O botao do banner 2 ficou menor para nao encostar no Nexus.
