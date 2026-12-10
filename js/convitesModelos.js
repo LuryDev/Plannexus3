@@ -30,10 +30,11 @@ export const FONTES = [
     { f: "Dancing Script",   p: 600, n: "Cursiva" },
     { f: "Lobster",          p: 400, n: "Retrô" },
     { f: "Josefin Sans",     p: 400, n: "Fina" },
-    { f: "Bebas Neue",       p: 400, n: "Condensada" }
+    { f: "Bebas Neue",       p: 400, n: "Condensada" },
+    { f: "Emilys Candy",     p: 400, n: "Natalina" }
 ];
 
-export const LINK_FONTES = "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Chewy&family=Baloo+2:wght@600&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@500;700&family=Playfair+Display:wght@600;700&family=Allura&family=Great+Vibes&family=Dancing+Script:wght@600&family=Lobster&family=Josefin+Sans:wght@400&family=Bebas+Neue&display=swap";
+export const LINK_FONTES = "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Chewy&family=Baloo+2:wght@600&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@500;700&family=Playfair+Display:wght@600;700&family=Allura&family=Great+Vibes&family=Dancing+Script:wght@600&family=Lobster&family=Josefin+Sans:wght@400&family=Bebas+Neue&family=Emilys+Candy&display=swap";
 
 function pesoDa(f) {
     const achada = FONTES.find((x) => x.f === f);
@@ -291,6 +292,30 @@ MODELOS.push({
         { c: "data",    item: "data",    x: 446,  y: 718, tam: 78,  cor: "#ff4a6e", max: 390 },
         { c: "horario", item: "horario", x: 1096, y: 718, tam: 78,  cor: "#ff4a6e", max: 300 },
         { c: "local",   item: "local",   x: 801,  y: 844, tam: 32,  cor: "#ffeeff", max: 760, esp: 3, maiusc: true }
+    ]
+});
+
+// ---------- Natal (vermelho e dourado) ----------
+// A arte (fotos/convites/natal.jpg) traz "TE CONVIDO PARA", o Nexus de gorro e "Feliz Natal! Espero você!".
+// Aqui só desenhamos o nome do evento, a data/horário e o local, por cima.
+MODELOS.push({
+    id: "natal", grupo: "Natal", categoria: "Natal", nome: "Convite de Natal",
+    arte: "fotos/convites/natal.jpg", arquivo: "convite-natal",
+    itens: {
+        dh:  { campos: ["data", "horario"], x: 0, y: 650, w: 1600, h: 80, passo: 100 },
+        loc: { campos: ["local"],           x: 0, y: 750, w: 1600, h: 80 }
+    },
+    fluxos: [{ tipo: "pilha", ids: ["dh", "loc"], alinhar: "centro" }],
+    campos: [
+        { c: "evento",  rotulo: "Nome do evento", fonte: "Emilys Candy", auto: (e) => e.nome || "" },
+        { c: "data",    rotulo: "Data",    fonte: "Poppins", auto: (e) => dataCurta(e.data) },
+        { c: "horario", rotulo: "Horário", fonte: "Poppins", auto: (e) => horaCurta(e.horario) },
+        { c: "local",   rotulo: "Local",   fonte: "Josefin Sans", auto: (e) => e.local || "" }
+    ],
+    desenho: [
+        { c: "evento",  x: 800, y: 420, tam: 128, cor: "#E8B84A", max: 1230, duas: true, maiusc: true, sombra: { cor: "rgba(40,0,0,.45)", dx: 0, dy: 6 } },
+        { item: "dh", linha1: true, partes: [{ c: "data" }, " às ", { c: "horario" }], fixa: "Poppins", x: 800, y: 690, tam: 58, cor: "#FBEECB", max: 1100 },
+        { c: "local", item: "loc", x: 800, y: 790, tam: 42, cor: "#FBEECB", max: 1100, esp: 4, maiusc: true }
     ]
 });
 

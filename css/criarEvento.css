@@ -379,6 +379,47 @@ button:active {
     font-weight: 600;
 }
 
+/* Natal: ícone de gorro e selo "Novo" (some depois que a pessoa toca em Natal) */
+.tipo-evento {
+    position: relative;
+}
+
+.tipo-evento .icone-gorro {
+    color: var(--roxo);
+}
+
+.selo-novo {
+    position: absolute;
+    top: -9px;
+    right: -6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ff4a5e, #c4122b);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    box-shadow: 0 3px 8px rgba(196, 18, 43, .45);
+    animation: seloNovoPulsa 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.selo-novo[hidden] {
+    display: none;
+}
+
+@keyframes seloNovoPulsa {
+    0%, 100% { box-shadow: 0 3px 8px rgba(196, 18, 43, .45), 0 0 0 0 rgba(217, 22, 47, .5); }
+    50%      { box-shadow: 0 3px 8px rgba(196, 18, 43, .45), 0 0 0 6px rgba(217, 22, 47, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .selo-novo { animation: none; }
+}
+
+
 
 /* ==========================================
    LISTA DE PRESENTES (CHECKBOX)

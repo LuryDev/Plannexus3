@@ -849,3 +849,42 @@ main {
 .visor-pdf i { font-size: 38px; color: #E0515B; }
 .visor-pdf p { margin: 8px 0 14px; font-weight: 600; color: #2b2550; font-size: 14px; }
 .abrir-pdf { display: inline-block; padding: 10px 22px; border-radius: 12px; background: #5A32D3; color: #fff; font-weight: 600; font-size: 13px; text-decoration: none; }
+
+
+/* ==========================================
+   MODELO DA IMAGEM DA LISTA (roxo / Natal)
+   ========================================== */
+
+.modelo-lista {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 10px;
+}
+
+.modelo-lista-rotulo {
+    margin-right: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5f5a78;
+}
+
+.modelo-op {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 2px solid #E0E0E0;
+    border-radius: 999px;
+    background: #FAFAFC;
+    color: #3d3558;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modelo-op.ativo {
+    border-color: #5A32D3;
+    background: rgba(164, 145, 249, .18);
+    color: #3b1fa0;
+}

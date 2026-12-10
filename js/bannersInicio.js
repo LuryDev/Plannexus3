@@ -19,6 +19,11 @@
      na hora. Os pontinhos também podem ser tocados.
    - Quem ativou "Menos movimento" nas Preferências não tem a troca
      automática; só passa pelo botão.
+   - Um banner pode ter um BOTÃO (campo "botao": texto + link). O botão é
+     texto de verdade em cima da imagem (dourado, canto inferior esquerdo),
+     então a arte deve deixar um espaço livre ali (veja os banners de Natal).
+   - Natal: os banners novos mostram o Nexus de gorro (fotos/nexus-gorro.png).
+     Para tirar o gorro depois do Natal, deixe NEXUS_DOS_BANNERS vazio ("").
    ===================================================================== */
 
 var BANNERS_NOVOS = [
@@ -33,15 +38,20 @@ var BANNERS_NOVOS = [
        "imagemCelular" -> opcional (versão própria para telas até 480 px, celular)
        "descricao"     -> texto para leitores de tela (acessibilidade)
        "link"          -> opcional: endereço que abre ao tocar no banner
+       "botao"         -> opcional: { texto: "...", link: "pagina.html?x=1" }
        Exemplo: imagem: "fotos/banner-natal.jpg"
        ------------------------------------------------------------------ */
-    { imagem: "fotos/banner-evento-verde-pc.jpg", imagemCelular: "fotos/banner-evento-verde-celular.jpg", descricao: "Um evento mais verde: convite digital e zero desperdício", link: "" },
+    { imagem: "fotos/banner-natal-boas-festas-pc.jpg", imagemCelular: "fotos/banner-natal-boas-festas-celular.jpg", descricao: "Boas Festas! O Plannexus deseja um Natal cheio de alegria e organização.", link: "" },
 
     /* ---- BANNER 3 ---------------------------------------------------
        Mesmas medidas do banner 2: PC 1400 x 380 px, celular 700 x 330 px.
+       Natal: o botão abre "Criar evento" já na categoria Natal e preenchido.
        ------------------------------------------------------------------ */
-    { imagem: "fotos/banner-consumo-consciente-pc.jpg", imagemCelular: "fotos/banner-consumo-consciente-celular.jpg", descricao: "Consumo consciente: prefira copos reutilizáveis, materiais biodegradáveis e itens reaproveitáveis, e descarte os resíduos em locais apropriados. Juntos para um mundo mais verde!", link: "" }
+    { imagem: "fotos/banner-natal-categoria-pc.jpg", imagemCelular: "fotos/banner-natal-categoria-celular.jpg", descricao: "Nova categoria de evento no Plannexus: Natal. Organize seu Natal conosco!", link: "",
+      botao: { texto: "Criar evento de Natal", link: "criarEvento.html?categoria=Natal" } }
 ];
+
+var NEXUS_DOS_BANNERS = "fotos/nexus-gorro.png";   // Nexus de gorro nos banners novos ("" = o Nexus de sempre)
 
 var BANNERS_MAXIMO_NOVOS = 2;      // limite: 3 no total (1 de boas-vindas + 2 novos)
 var BANNERS_INTERVALO_MS = 5000;   // tempo de cada banner (5 segundos)
@@ -85,7 +95,7 @@ var BANNERS_INTERVALO_MS = 5000;   // tempo de cada banner (5 segundos)
         estilo.textContent =
             ".banner[hidden]{display:none!important}" +
             ".banner.banner-extra::before{display:none}" +
-            ".banner.banner-extra a,.banner.banner-extra picture{position:absolute;inset:0;display:block}" +
+            ".banner.banner-extra a:not(.banner-cta),.banner.banner-extra picture{position:absolute;inset:0;display:block}" +
             ".banner.banner-extra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;opacity:1;z-index:0;transform:none;animation:none}" +
             ".banner.banner-entra{animation:bannerEntra .55s ease}" +
             "@keyframes bannerEntra{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}" +
@@ -95,6 +105,21 @@ var BANNERS_INTERVALO_MS = 5000;   // tempo de cada banner (5 segundos)
             ".banner-ctrl .prox{width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#4d2fb8;font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}" +
             ".banner-ctrl .prox:active{transform:scale(.92)}" +
             "@media (max-width:768px){.banner-ctrl{top:8px;bottom:auto;right:8px;gap:5px;padding:3px 4px 3px 8px}.banner-ctrl .pt{width:6px;height:6px}.banner-ctrl .pt.on{width:14px}.banner-ctrl .prox{width:24px;height:24px;font-size:18px}}";
+        if (NEXUS_DOS_BANNERS) {
+            // mesmo tamanho e posição do Nexus de sempre; só troca a imagem. O max-height impede o gorro de ser cortado em cima nas telas médias
+            estilo.textContent += ".banner.banner-extra::after{background-image:url(\"" + NEXUS_DOS_BANNERS + "\");background-position:right bottom;background-size:contain;max-height:93%}";
+        }
+        estilo.textContent +=
+            ".banner-cta{position:absolute;z-index:6;left:21%;bottom:11%;display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;" +
+                "background:linear-gradient(180deg,#f7e2a0,#e0aa3a);color:#6e0818;font:800 11.5px/1 Poppins,Arial,sans-serif;white-space:nowrap;text-decoration:none;" +
+                "box-shadow:0 6px 12px rgba(40,0,0,.35)}" +
+            ".banner-cta span{font-size:1.3em;line-height:1}" +
+            ".banner-cta:active{transform:scale(.96)}" +
+            ".banner-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
+            "@media (min-width:481px){.banner-cta{left:15.5%;bottom:7%;height:13.5%;min-height:26px;padding:0 14px;font-size:10.5px}}" +
+            "@media (min-width:769px){.banner-cta{padding:0 20px;font-size:13px}}" +
+            "@media (min-width:1200px){.banner-cta{height:14.5%;padding:0 28px;font-size:17px}}" +
+            "@media (min-width:1600px){.banner-cta{font-size:19px}}";
         document.head.appendChild(estilo);
 
         var slides = [base];
@@ -125,6 +150,19 @@ var BANNERS_INTERVALO_MS = 5000;   // tempo de cada banner (5 segundos)
                 s.appendChild(a);
             } else {
                 s.appendChild(pic);
+            }
+
+            var cta = b.botao && b.botao.texto && linkSeguro(b.botao.link) ? b.botao : null;
+            if (cta) {
+                var bt = document.createElement("a");
+                bt.className = "banner-cta";
+                bt.href = linkSeguro(cta.link);
+                bt.appendChild(document.createTextNode(cta.texto + " "));
+                var seta = document.createElement("span");
+                seta.setAttribute("aria-hidden", "true");
+                seta.innerHTML = "&#8250;";
+                bt.appendChild(seta);
+                s.appendChild(bt);
             }
 
             slides[slides.length - 1].parentNode.insertBefore(s, slides[slides.length - 1].nextSibling);

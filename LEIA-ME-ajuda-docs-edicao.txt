@@ -321,3 +321,32 @@ Testado com Firestore simulado; ainda não testado no Firebase real.
 - Funciona tambem para quem so entrava com o Google: o link cria uma senha para essa conta.
 - O texto do e-mail que o Firebase manda pode ser editado em: Firebase > Authentication > Modelos > Redefinicao de senha
   (troque o nome do remetente para "Plannexus" e o idioma para portugues).
+
+42) CAMPANHA DE NATAL (banners, categoria Natal, convite, lista de presentes, Nexus de gorro)
+- BANNERS DO INICIO (js/bannersInicio.js, lista BANNERS_NOVOS): os dois banners verdes sairam. No lugar:
+  1) "Boas Festas" (fotos/banner-natal-boas-festas-pc.jpg e -celular.jpg) com o Nexus de gorro no espaco livre;
+  2) "Nova categoria de evento no Plannexus!! Organize seu Natal conosco!" (fotos/banner-natal-categoria-*.jpg) com o
+     botao "Criar evento de Natal", que abre criarEvento.html?categoria=Natal.
+  O botao e texto de verdade em cima da imagem (campo "botao": { texto, link } no banner). Ele fica no canto inferior esquerdo.
+  O Nexus de gorro dos banners vem de NEXUS_DOS_BANNERS (fotos/nexus-gorro.png). O banner roxo de boas-vindas NAO tem gorro.
+  As imagens dos banners verdes e do Consumo Consciente foram apagadas de fotos/.
+- NOVA CATEGORIA "Natal" (icone de gorro, desenhado em js/icones.js porque o Font Awesome gratis nao tem gorro):
+  criarEvento.html, criarEventoAdmin.html, filtro da inicio.html e a lista de categorias do Nexus (api/nexus.js).
+  - Selo "Novo" vermelho no botao Natal. Some depois que a pessoa toca em Natal uma vez (fica guardado no aparelho).
+  - Ao escolher Natal (ou abrir criarEvento.html?categoria=Natal): nome "Véspera de Natal", data 24/12 (depois do dia 24, o proximo
+    ano), horario 20:00, e marca "lista de presentes" e "convites". So preenche o que esta vazio; se trocar de categoria sem
+    ter mexido nesses campos, eles voltam a ficar vazios.
+- NOVO MODELO DE CONVITE "Convite de Natal" (js/convitesModelos.js + fotos/convites/natal.jpg), fonte nova Emilys Candy
+  (aparece como "Natalina" na lista de fontes do editor). Data, horario e local sao preenchidos pelo evento.
+- NOVO MODELO DA LISTA DE PRESENTES DE NATAL (fotos/lista-presentes-natal.jpg): em presentes.html aparece "Modelo da imagem"
+  (Roxo | Natal) antes de compartilhar. Em eventos da categoria Natal ja vem marcado Natal.
+- NEXUS FLUTUANTE de gorro: js/nexusFlutuante.js (constante NEXUS_IMAGEM) + css/nexusFlutuante.css.
+- NADA SAI SOZINHO. Para tirar depois do Natal:
+  * banners: apague as duas linhas de BANNERS_NOVOS (ou troque as imagens) e deixe NEXUS_DOS_BANNERS = "";
+  * Nexus flutuante: NEXUS_IMAGEM = "fotos/mascote.png";
+  * categoria: apague o botao Natal (criarEvento.html, criarEventoAdmin.html, inicio.html). Eventos ja criados continuam abrindo.
+- Arquivos da antiga tela de planos/assinatura apagados (planos.html, css/planos.css, js/planos.js, js/planoPopup.js, js/compra.js,
+  api/compra.js, api/_compra.js, api/_plano.js, LEIA-ME-compras.txt e os 2 testes de compra): nada mais usava.
+  Para sumirem do GitHub use: git add -A && git commit -m "Natal" && git push
+- Testado (navegador simulado): carrossel em 390/768/1366/1920 px, botao do banner, preenchimento e desfazer do Natal, selo.
+  Nao testado com o Firebase de verdade (sem acesso daqui): crie um evento de Natal no app e abra a lista de presentes e o convite.

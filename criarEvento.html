@@ -89,6 +89,7 @@
                 <button type="button" class="tipo-evento" data-valor="Formatura"><i class="fa-solid fa-graduation-cap"></i><span>Formatura</span></button>
                 <button type="button" class="tipo-evento" data-valor="Evento Corporativo"><i class="fa-solid fa-briefcase"></i><span>Corporativo</span></button>
                 <button type="button" class="tipo-evento" data-valor="Chá de Bebê"><i class="fa-solid fa-baby"></i><span>Chá de Bebê</span></button>
+                <button type="button" class="tipo-evento" data-valor="Natal" id="tipoNatal"><svg class="icone-gorro" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M4,23 C5,12 11,4 19,4 C24,4 27,8 27,13 C25,11.5 22.5,12.5 22,15 L24,23 Z" fill="currentColor"/><rect x="2" y="21.5" width="28" height="7.5" rx="3.75" fill="#A491F9"/><circle cx="27.5" cy="12.5" r="3.8" fill="#A491F9"/></svg><span>Natal</span><span class="selo-novo" id="seloNatal" hidden>Novo</span></button>
                 <button type="button" class="tipo-evento" data-valor="Outro"><i class="fa-solid fa-star"></i><span>Outro</span></button>
             </div>
 
@@ -237,12 +238,70 @@
 <script>
     // Seleção do tipo de evento pelos ícones
     document.querySelectorAll(".tipo-evento").forEach((botao) => {
-        botao.addEventListener("click", () => {
-            document.querySelectorAll(".tipo-evento").forEach((b) => b.classList.remove("ativo"));
-            botao.classList.add("ativo");
-            document.getElementById("categoria").value = botao.dataset.valor;
-        });
+        botao.addEventListener("click", () => escolherCategoria(botao.dataset.valor));
     });
+
+    // ---------- NATAL: selo "Novo" e campos já preenchidos ----------
+    // Ao escolher Natal (ou abrir criarEvento.html?categoria=Natal, como no banner da tela inicial),
+    // o app coloca nome, data (24/12) e horário e marca lista de presentes e convite.
+    // Só preenche o que está vazio; se a pessoa trocar de categoria sem mexer nesses campos, eles voltam a ficar vazios.
+    const NATAL = { nome: "Véspera de Natal", horario: "20:00" };
+    const preenchidoPeloNatal = {};   // id do campo -> valor que o app colocou
+
+    function dataDoNatal() {
+        const hoje = new Date();
+        let ano = hoje.getFullYear();
+        if (hoje.getMonth() === 11 && hoje.getDate() > 24) ano += 1;   // depois do dia 24, o próximo Natal
+        return ano + "-12-24";
+    }
+
+    function guardarSelo(valor) {
+        try { return valor === undefined ? localStorage.getItem("plannexusNatalVisto") : localStorage.setItem("plannexusNatalVisto", valor); }
+        catch (e) { return null; }
+    }
+
+    function aplicarNatal() {
+        const campos = { nomeEvento: NATAL.nome, data: dataDoNatal(), horario: NATAL.horario };
+        Object.keys(campos).forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && !el.value.trim()) { el.value = campos[id]; preenchidoPeloNatal[id] = campos[id]; }
+        });
+        ["listaPresentes", "criadorConvites"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && !el.checked) { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); preenchidoPeloNatal[id] = true; }
+        });
+    }
+
+    function desfazerNatal() {
+        Object.keys(preenchidoPeloNatal).forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.type === "checkbox") {
+                if (el.checked === true) { el.checked = false; el.dispatchEvent(new Event("change", { bubbles: true })); }
+            } else if (el.value === preenchidoPeloNatal[id]) {
+                el.value = "";
+            }
+            delete preenchidoPeloNatal[id];
+        });
+    }
+
+    function escolherCategoria(valor) {
+        const eraNatal = document.getElementById("categoria").value === "Natal";
+        document.querySelectorAll(".tipo-evento").forEach((b) => b.classList.toggle("ativo", b.dataset.valor === valor));
+        document.getElementById("categoria").value = valor;
+
+        if (valor === "Natal") {
+            aplicarNatal();
+            document.getElementById("seloNatal").hidden = true;   // já viu a novidade
+            guardarSelo("1");
+        } else if (eraNatal) {
+            desfazerNatal();
+        }
+    }
+
+    if (!guardarSelo()) document.getElementById("seloNatal").hidden = false;
+
+    if (new URLSearchParams(location.search).get("categoria") === "Natal") escolherCategoria("Natal");
 
     // Modal do Nexus ao tentar voltar
     const modalNexus = document.getElementById("modalNexus");

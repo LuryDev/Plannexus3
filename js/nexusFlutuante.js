@@ -18,6 +18,9 @@ import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebase
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 import { anexarReporte } from "./reportarResposta.js";
 
+// Imagem do Nexus (botão e topo do painel). Natal: com gorro. Depois do Natal, troque por "fotos/mascote.png".
+const NEXUS_IMAGEM = "fotos/nexus-gorro.png";
+
 // ---------- onde o usuário está ----------
 
 const ARQUIVO_PARA_PAGINA = {
@@ -221,7 +224,7 @@ if (typeof document !== "undefined") {
         botao.type = "button";
         botao.setAttribute("aria-label", "Abrir o assistente Nexus");
         const icone = document.createElement("img");
-        icone.src = "fotos/mascote.png";
+        icone.src = NEXUS_IMAGEM;
         icone.alt = "";
         botao.appendChild(icone);
 
@@ -234,7 +237,7 @@ if (typeof document !== "undefined") {
 
         const topo = elemento("div", "nxf-topo");
         const avatar = document.createElement("img");
-        avatar.src = "fotos/mascote.png";
+        avatar.src = NEXUS_IMAGEM;
         avatar.alt = "";
         const textoTopo = elemento("div", "nxf-topo-texto");
         textoTopo.appendChild(elemento("strong", "", "Nexus"));

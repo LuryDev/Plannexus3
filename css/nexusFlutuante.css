@@ -30,9 +30,10 @@
 }
 
 .nxf-botao img {
-    width: 42px;
+    width: 46px;
     height: 42px;
     object-fit: contain;
+    margin-top: 4px;   /* o gorro da imagem sobe um pouco acima do quadrado, como no protótipo */
 }
 
 .nxf-botao[hidden],

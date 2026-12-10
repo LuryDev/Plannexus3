@@ -55,6 +55,13 @@
                 </button>
             </div>
 
+            <!-- MODELO DA IMAGEM da lista (roxo do Plannexus ou Natal) -->
+            <div class="modelo-lista" id="modeloLista" role="group" aria-label="Modelo da imagem da lista">
+                <span class="modelo-lista-rotulo">Modelo da imagem</span>
+                <button type="button" class="modelo-op ativo" data-modelo="roxo" aria-pressed="true">Roxo</button>
+                <button type="button" class="modelo-op" data-modelo="natal" aria-pressed="false">Natal</button>
+            </div>
+
             <!-- COMPARTILHAR: imagem + link para os convidados escolherem presentes -->
             <button type="button" class="botao-compartilhar" id="botaoCompartilhar">
                 <i class="fa-solid fa-share-nodes"></i>
@@ -180,6 +187,7 @@
         let presentes = [];          // lista carregada do Firestore
         let souVisitante = false;
         let nomeDoEvento = "";
+        let modeloLista = "roxo";   // "roxo" (padrão) ou "natal"; vira "natal" sozinho nos eventos de Natal
         let tokenLista = null;       // código do link público (null = sem link ativo)
 
         function formatarDinheiro(valor) {
@@ -427,6 +435,7 @@
                 const evento = eventoSnap.data();
                 nomeEventoEl.textContent = evento.nome || "Evento sem nome";
                 nomeDoEvento = evento.nome || "";
+                if (evento.categoria === "Natal") escolherModeloLista("natal");
 
                 // Visitante só visualiza: esconde o botão de novo presente.
                 if (evento.usuarioId !== usuario.uid) {
@@ -635,6 +644,20 @@
         });
 
 
+        // ================= MODELO DA IMAGEM =================
+        function escolherModeloLista(modelo) {
+            modeloLista = modelo === "natal" ? "natal" : "roxo";
+            document.querySelectorAll("#modeloLista .modelo-op").forEach((b) => {
+                const ativo = b.dataset.modelo === modeloLista;
+                b.classList.toggle("ativo", ativo);
+                b.setAttribute("aria-pressed", ativo ? "true" : "false");
+            });
+        }
+        document.querySelectorAll("#modeloLista .modelo-op").forEach((b) => {
+            b.addEventListener("click", () => escolherModeloLista(b.dataset.modelo));
+        });
+
+
         // ================= COMPARTILHAR =================
         // Gera a imagem da lista (mesmo template do convite) e abre o compartilhar
         // do aparelho; se não der, baixa o PNG. Nada é salvo no servidor.
@@ -646,7 +669,7 @@
                 const [, nexus, arte] = await Promise.all([
                     carregarFontes(),
                     carregarImagem("fotos/mascote.png"),
-                    carregarImagem("fotos/lista-presentes-base.jpg")
+                    carregarImagem(modeloLista === "natal" ? "fotos/lista-presentes-natal.jpg" : "fotos/lista-presentes-base.jpg")
                 ]);
 
                 // cria (ou reaproveita) o link para os convidados escolherem presentes
