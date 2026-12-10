@@ -350,3 +350,4 @@ Testado com Firestore simulado; ainda não testado no Firebase real.
   Para sumirem do GitHub use: git add -A && git commit -m "Natal" && git push
 - Testado (navegador simulado): carrossel em 390/768/1366/1920 px, botao do banner, preenchimento e desfazer do Natal, selo.
   Nao testado com o Firebase de verdade (sem acesso daqui): crie um evento de Natal no app e abra a lista de presentes e o convite.
+- VERSAO_MINIMA_APP (js/config.js) passou de 7 para 8: o AAB novo precisa sair com versionCode 8 e Start URL /?app=8.
